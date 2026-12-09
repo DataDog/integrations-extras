@@ -7,8 +7,6 @@ import pytest
 
 from datadog_checks.base.stubs.aggregator import AggregatorStub
 
-from .test_unit import ALL_METRICS
-
 
 @pytest.mark.e2e
 def test_e2e(

@@ -56,8 +56,7 @@ EXPORTER_METRICS = [
 ]
 
 ALL_METRICS = (
-    QUEUE_METRICS + EXCHANGE_METRICS + ENV_USAGE_METRICS
-    + ORG_USAGE_METRICS + AUDIT_METRICS + EXPORTER_METRICS
+    QUEUE_METRICS + EXCHANGE_METRICS + ENV_USAGE_METRICS + ORG_USAGE_METRICS + AUDIT_METRICS + EXPORTER_METRICS
 )
 
 # Per-window samples from the Anypoint MQ statistics API. These are NOT
@@ -148,9 +147,7 @@ def test_exchange_metrics_carry_exchange_name(
     mock_metrics: None,
 ) -> None:
     _run(dd_run_check, instance)
-    aggregator.assert_metric_has_tag_prefix(
-        'anypoint_mq.exchange.messages_published', 'exchange_name:'
-    )
+    aggregator.assert_metric_has_tag_prefix('anypoint_mq.exchange.messages_published', 'exchange_name:')
 
 
 @pytest.mark.parametrize('metric', ENV_USAGE_METRICS)
@@ -199,9 +196,7 @@ def test_health_service_check_is_ok(
     mock_metrics: None,
 ) -> None:
     _run(dd_run_check, instance)
-    aggregator.assert_service_check(
-        'anypoint_mq.openmetrics.health', AnypointMqCheck.OK, count=1
-    )
+    aggregator.assert_service_check('anypoint_mq.openmetrics.health', AnypointMqCheck.OK, count=1)
 
 
 def test_unreachable_exporter_reports_critical(
@@ -214,6 +209,4 @@ def test_unreachable_exporter_reports_critical(
     with pytest.raises(Exception):
         dd_run_check(check)
 
-    aggregator.assert_service_check(
-        'anypoint_mq.openmetrics.health', AnypointMqCheck.CRITICAL, count=1
-    )
+    aggregator.assert_service_check('anypoint_mq.openmetrics.health', AnypointMqCheck.CRITICAL, count=1)
