@@ -1,0 +1,189 @@
+{
+  "title": "Anypoint MQ Overview",
+  "description": "Queue depth, consumer activity, and exchange throughput for MuleSoft Anypoint MQ.",
+  "layout_type": "ordered",
+  "template_variables": [
+    {
+      "name": "environment",
+      "prefix": "environment",
+      "available_values": [],
+      "default": "*"
+    },
+    {
+      "name": "region",
+      "prefix": "region",
+      "available_values": [],
+      "default": "*"
+    },
+    {
+      "name": "queue_name",
+      "prefix": "queue_name",
+      "available_values": [],
+      "default": "*"
+    }
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "definition": {
+        "type": "note",
+        "content": "Backlog and consumer health. A rising queue depth with flat throughput is the signature of a stopped or stuck consumer.",
+        "background_color": "blue",
+        "font_size": "14",
+        "text_align": "left",
+        "vertical_align": "top",
+        "show_tick": false,
+        "tick_pos": "50%",
+        "tick_edge": "left",
+        "has_padding": true
+      }
+    },
+    {
+      "id": 2,
+      "definition": {
+        "title": "Queue depth by queue",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:anypoint_mq.queue.messages_in_queue{$environment,$region,$queue_name} by {queue_name}",
+            "display_type": "line",
+            "style": {
+              "palette": "dog_classic",
+              "line_type": "solid",
+              "line_width": "normal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "definition": {
+        "title": "Messages in flight (delivered, not yet acknowledged)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:anypoint_mq.queue.messages_in_flight{$environment,$region,$queue_name} by {queue_name}",
+            "display_type": "line",
+            "style": {
+              "palette": "warm",
+              "line_type": "solid",
+              "line_width": "normal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "definition": {
+        "title": "Throughput: sent, received, and acknowledged",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "sum:anypoint_mq.queue.messages_sent{$environment,$region,$queue_name}",
+            "display_type": "line",
+            "style": {
+              "palette": "cool",
+              "line_type": "solid",
+              "line_width": "normal"
+            }
+          },
+          {
+            "q": "sum:anypoint_mq.queue.messages_received{$environment,$region,$queue_name}",
+            "display_type": "line",
+            "style": {
+              "palette": "purple",
+              "line_type": "solid",
+              "line_width": "normal"
+            }
+          },
+          {
+            "q": "sum:anypoint_mq.queue.messages_acked{$environment,$region,$queue_name}",
+            "display_type": "line",
+            "style": {
+              "palette": "green",
+              "line_type": "solid",
+              "line_width": "normal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "definition": {
+        "title": "Current queue depth",
+        "type": "toplist",
+        "requests": [
+          {
+            "q": "top(avg:anypoint_mq.queue.messages_in_queue{$environment,$region,$queue_name} by {queue_name}, 10, 'mean', 'desc')"
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "definition": {
+        "title": "Exchange activity",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "sum:anypoint_mq.exchange.messages_published{$environment,$region} by {exchange_name}",
+            "display_type": "line",
+            "style": {
+              "palette": "dog_classic",
+              "line_type": "solid",
+              "line_width": "normal"
+            }
+          },
+          {
+            "q": "sum:anypoint_mq.exchange.messages_delivered{$environment,$region} by {exchange_name}",
+            "display_type": "line",
+            "style": {
+              "palette": "orange",
+              "line_type": "dashed",
+              "line_width": "normal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "definition": {
+        "title": "Exporter collection errors",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "sum:anypoint_mq.scrape.errors.count{$environment,$region}.as_count()",
+            "display_type": "bars",
+            "style": {
+              "palette": "warm",
+              "line_type": "solid",
+              "line_width": "normal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "definition": {
+        "title": "Collection cycle duration",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:anypoint_mq.scrape.duration_seconds.quantile{$environment,$region}",
+            "display_type": "line",
+            "style": {
+              "palette": "grey",
+              "line_type": "solid",
+              "line_width": "normal"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "manifest_version": "2.0.0",
+  "app_uuid": "6d16bedc-a8aa-40e3-bdf9-71b2a8fc6974",
+  "app_id": "anypoint-mq",
+  "owner": "integrations-developer-platform",
+  "display_on_public_website": true,
+  "tile": {
+    "overview": "README.md#Overview",
+    "configuration": "README.md#Setup",
+    "support": "README.md#Support",
+    "changelog": "CHANGELOG.md",
+    "description": "Monitor MuleSoft Anypoint MQ queue depth, in-flight messages, consumer activity and exchange throughput.",
+    "title": "Anypoint MQ",
+    "media": [],
+    "classifier_tags": [
+      "Supported OS::Linux",
+      "Supported OS::Windows",
+      "Supported OS::macOS",
+      "Category::Metrics",
+      "Category::Cloud",
+      "Offering::Integration",
+      "Queried Data Type::Metrics",
+      "Submitted Data Type::Metrics"
+    ]
+  },
+  "assets": {
+    "integration": {
+      "auto_install": true,
+      "source_type_id": 96774814,
+      "source_type_name": "anypoint_mq",
+      "configuration": {
+        "spec": "assets/configuration/spec.yaml"
+      },
+      "events": {
+        "creates_events": false
+      },
+      "metrics": {
+        "prefix": "anypoint_mq.",
+        "check": "anypoint_mq.queue.messages_in_queue",
+        "metadata_path": "metadata.csv"
+      },
+      "service_checks": {
+        "metadata_path": "assets/service_checks.json"
+      }
+    },
+    "dashboards": {
+      "Anypoint MQ Overview": "assets/dashboards/anypoint_mq_overview.json"
+    },
+    "monitors": {},
+    "saved_views": {}
+  },
+  "author": {
+    "support_email": "support@netflexity.com",
+    "name": "Netflexity",
+    "homepage": "https://netflexity.com",
+    "sales_email": "info@netflexity.com"
+  }
+}
