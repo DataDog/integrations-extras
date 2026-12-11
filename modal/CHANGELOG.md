@@ -1,5 +1,9 @@
 # CHANGELOG - Modal
 
+## Unreleased
+
+* Add an independent AI Gateway account for a Modal Proxy Token and optional direct endpoint URL.
+
 ## 1.9.0 / 2026-11-24
 
 ***Added***:

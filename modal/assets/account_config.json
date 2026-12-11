@@ -1,0 +1,29 @@
+{
+  "supported_auth_methods": [
+    {
+      "auth_name": "Modal Proxy Token",
+      "bearer_token": {
+        "password_setting": {
+          "key": "proxy_token",
+          "label": "Proxy Token",
+          "help": "Enter the Proxy Token ID and secret joined by a period (wk-….ws-…). Grant the token access to the Modal environment that hosts your model.",
+          "editable": true,
+          "required": true,
+          "password": {}
+        }
+      }
+    }
+  ],
+  "additional_config_fields": [
+    {
+      "key": "endpoint_url",
+      "label": "Direct endpoint URL",
+      "help": "Leave blank for the regional Model API gateway. For a direct deployment, copy its HTTPS URL from Modal, for example https://my-endpoint.us-west.modal.direct/v1.",
+      "editable": true,
+      "required": false,
+      "text": {
+        "pattern": "^(https://[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.modal\\.direct(/v1)?/?)?$"
+      }
+    }
+  ]
+}
