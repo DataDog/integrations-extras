@@ -2,32 +2,27 @@
 
 ## Overview
 
-Anypoint Monitoring and the existing MuleSoft integrations for Datadog are
-application- and trace-centric: they report how your Mule applications behave.
-They do not report what is happening **inside your queues**.
+This integration monitors [Anypoint MQ][7] queues and exchanges. The [Anypoint MQ Prometheus Exporter][1] runs
+inside your network and discovers every organization, environment, queue, and
+exchange across all Anypoint MQ regions. The Datadog Agent collects the exporter's
+metrics through its OpenMetrics check.
 
-This integration closes that gap. The [Anypoint MQ Prometheus Exporter][1] runs
-inside your network, auto-discovers every organization, environment, queue and
-exchange across all Anypoint MQ regions, and exposes queue-level telemetry that
-the Datadog Agent collects through its OpenMetrics check.
+This integration collects the following data:
 
-What it surfaces:
-
-- **Backlog and consumer health** - queue depth and in-flight messages. A rising
-  depth alongside flat throughput is the signature of a stopped or stuck
-  consumer, and it is alertable as soon as the data lands.
-- **Dead-letter visibility** - DLQ depth as a first-class signal rather than
-  something you discover during an incident.
-- **Queue configuration** - FIFO, DLQ status, TTL and max-deliveries exposed as
-  tags, so a queue that was reconfigured is attributable.
-- **Exchange activity** - messages published to, and delivered from, message
+- **Backlog and consumer health**: Queue depth and in-flight messages. A rising
+  depth alongside flat throughput indicates a stopped or stuck consumer.
+- **Dead-letter queue (DLQ) visibility**: DLQ depth, so you can alert on
+  dead-letter backlogs.
+- **Queue configuration**: FIFO, DLQ status, TTL, and maximum deliveries as
+  tags, so you can see when a queue's configuration changes.
+- **Exchange activity**: Messages published to, and delivered from, message
   exchanges.
 
 ## Setup
 
 ### Installation
 
-1. Deploy the [Anypoint MQ Prometheus Exporter][1] somewhere that can reach both
+1. Deploy the [Anypoint MQ Prometheus Exporter][1] on a host that can reach both
    the Anypoint Platform APIs and your Datadog Agent. A Docker image and
    configuration reference are provided in the repository.
 
@@ -43,7 +38,7 @@ What it surfaces:
 3. Install the integration on your Agent host:
 
    ```shell
-   datadog-agent integration install -t datadog-anypoint_mq==1.0.0
+   datadog-agent integration install -t datadog-anypoint_mq==<INTEGRATION_VERSION>
    ```
 
 ### Configuration
@@ -68,27 +63,27 @@ What it surfaces:
 Run the [Agent's status subcommand][4] and look for `anypoint_mq` under the
 Checks section.
 
-## Data Collected
+## Data collected
 
 ### Metrics
 
 See [metadata.csv][5] for the full list of metrics this integration provides.
 
-Note that `anypoint_mq.queue.messages_sent`, `.messages_received` and
-`.messages_acked` are submitted as **gauges**, not counts. Each value is a
-sample over the collection window returned by the Anypoint MQ statistics API
-rather than a monotonic counter.
-
-### Service Checks
-
-**anypoint_mq.openmetrics.health**
-
-Returns `CRITICAL` if the Agent cannot reach the exporter's metrics endpoint,
-otherwise `OK`.
+**Note**: `anypoint_mq.queue.messages_sent`, `anypoint_mq.queue.messages_received`,
+and `anypoint_mq.queue.messages_acked` are submitted as gauges, not counts. Each
+value is a sample over the collection window returned by the Anypoint MQ
+statistics API rather than a monotonic counter.
 
 ### Events
 
 The Anypoint MQ integration does not include any events.
+
+### Service checks
+
+**anypoint_mq.openmetrics.health**
+
+Returns `CRITICAL` if the Agent cannot reach the exporter's metrics endpoint.
+Otherwise, returns `OK`.
 
 ## Troubleshooting
 
@@ -99,9 +94,7 @@ environments you expect, and check the exporter's own
 
 **Metrics stop updating.** Compare `anypoint_mq.last_scrape_timestamp_seconds`
 against the current time. If it is stale, the exporter is not completing
-collection cycles; its logs will say why.
-
-Need help? Contact [Netflexity support](mailto:support@netflexity.com).
+collection cycles. Check the exporter logs for the cause.
 
 ## Support
 
@@ -110,9 +103,10 @@ For support or feature requests, contact Netflexity:
 - Email: [support@netflexity.com](mailto:support@netflexity.com)
 - Website: [netflexity.com][6]
 
-[1]: https://github.com/netflexity/anypoint-mq-prometheus-exporter
+[1]: https://github.com/netflexity/netflexity-anypoint-mq-prometheus-exporter
 [2]: https://docs.mulesoft.com/access-management/connected-apps-overview
 [3]: https://docs.datadoghq.com/agent/configuration/agent-commands/#start-stop-and-restart-the-agent
 [4]: https://docs.datadoghq.com/agent/configuration/agent-commands/#agent-status-and-information
 [5]: https://github.com/DataDog/integrations-extras/blob/master/anypoint_mq/metadata.csv
 [6]: https://netflexity.com
+[7]: https://docs.mulesoft.com/mq/
