@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-* Add an independent AI Gateway account for a Modal Proxy Token and optional direct endpoint URL.
+* Add a separate account for model inference in AI Gateway and Agent Observability. It stores a Modal Proxy Token and an optional direct endpoint URL.
 
 ## 1.9.0 / 2026-11-24
 

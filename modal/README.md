@@ -6,13 +6,13 @@
 queues, and much more. This integration collects logs (stdout/stderr logging
 from your modal applications, or audit logs for your account) that you can
 visualize through Datadog dashboards and set up alerts for with Datadog
-monitors. You can also save Modal inference credentials for AI Gateway.
+monitors. You can also save Modal credentials for model inference in AI Gateway and Agent Observability.
 
 ## Setup
 
 ### Logs and metrics
 
-Use **Logs & metrics** to authorize Modal to send telemetry to Datadog. You can configure AI Gateway independently.
+Use **Logs & metrics** to authorize Modal to send telemetry to Datadog. You can configure model inference independently.
 
 1. Navigate to the [**Modal** tile][2] on the Datadog Integrations page and
    click **Install Integration**.
@@ -25,14 +25,14 @@ Use **Logs & metrics** to authorize Modal to send telemetry to Datadog. You can 
 
 Logs and metrics from your Modal apps should now start appearing in Datadog.
 
-### AI Gateway
+### Model inference in AI Gateway and Agent Observability
 
 1. Create a [Modal Proxy Token](https://modal.com/docs/guide/webhook-proxy-auth) with access to the environment that hosts your model.
-2. On the Modal tile, select **Configure** > **AI Gateway** and add an account.
+2. On the Modal tile, select **Configure** > **AI Gateway & Agent Observability** and add an account.
 3. Enter the token ID and secret together as `wk-<id>.ws-<secret>` in **Proxy Token**.
-4. For shared Model APIs, leave **Direct endpoint URL** blank. The Gateway provider determines the region. For a direct deployment, enter its HTTPS service URL, such as `https://my-endpoint.us-west.modal.direct/v1`. Save a separate account for each direct URL.
+4. For shared Model APIs, leave **Direct endpoint URL** blank. In AI Gateway, select the region on the provider. For a direct deployment, enter its HTTPS service URL, such as `https://my-endpoint.us-west.modal.direct/v1`. Save a separate account for each direct URL.
 
-Saving an inference account does not authorize telemetry collection. To remove an inference credential, delete that account from **AI Gateway**. You can revoke the token separately in Modal.
+Saving an inference account does not authorize telemetry collection. To remove an inference credential, delete that account from **AI Gateway & Agent Observability**. You can revoke the token separately in Modal.
 
 ## Data Collected
 
