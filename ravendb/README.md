@@ -1,7 +1,5 @@
 # Agent Check: RavenDB
 
-![RavenDB Dashboard](https://raw.githubusercontent.com/DataDog/integrations-extras/master/ravendb/images/ravendb_overview.png)
-
 ## Overview
 
 [RavenDB][1] is a NoSQL document-oriented database designed for high performance, scalability, and ease of use. It is optimized for handling JSON-based documents and supports advanced features such as ACID transactions, full-text search, and automatic indexing.
