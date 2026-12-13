@@ -12,9 +12,13 @@ This integration scrapes the Prometheus metrics that Xinference exposes and prov
 - Worker CPU and memory usage.
 - API key usage by key, user, model, and result.
 - Banned IP addresses and API keys.
-- Supervisor HTTP API requests and responses by path and status code.
+- Supervisor HTTP API requests, responses, and unhandled exceptions by path and status code.
 
 ## Setup
+
+### Supported versions
+
+This integration was tested with Xinference 4.1.0. Earlier releases may expose some worker metrics, such as generated tokens and time to first token, under different names or types, and the check does not collect those.
 
 ### Installation
 

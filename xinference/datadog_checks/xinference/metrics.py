@@ -27,6 +27,7 @@ METRIC_MAP = {
     'xinference:banned_ips_total': 'banned.ips',
     'xinference:banned_keys_total': 'banned.keys',
     ## Supervisor: HTTP API
+    'exceptions_total_counter': 'api.exceptions',
     'requests_total_counter': 'api.requests',
     'responses_total_counter': 'api.responses',
     'status_codes_counter': 'api.responses.by_status',

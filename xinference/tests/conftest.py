@@ -1,13 +1,13 @@
 import os
-from unittest import mock
 
 import pytest
 
-from datadog_checks.dev import docker_run, get_docker_hostname, get_here
+from datadog_checks.dev import docker_run, get_docker_hostname
 from datadog_checks.dev.conditions import CheckEndpoints
 from datadog_checks.xinference import XinferenceCheck
 
-HERE = get_here()
+from .common import HERE
+
 BASE_URL = f"http://{get_docker_hostname()}:9997"
 SUPERVISOR_URL = f"{BASE_URL}/supervisor.txt"
 WORKER_URL = f"{BASE_URL}/worker.txt"
@@ -39,18 +39,3 @@ def instance():
 @pytest.fixture
 def check(instance):
     return XinferenceCheck('xinference', {}, [instance])
-
-
-def mock_metrics_response(fixture_name):
-    with open(os.path.join(HERE, 'fixtures', fixture_name), 'r') as f:
-        content = f.read()
-
-    return mock.patch(
-        'requests.Session.get',
-        return_value=mock.MagicMock(
-            status_code=200,
-            iter_lines=lambda **kwargs: content.split('\n'),
-            headers={'Content-Type': 'text/plain'},
-            close=lambda: None,
-        ),
-    )

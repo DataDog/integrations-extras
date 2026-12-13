@@ -16,5 +16,7 @@ def test_check_metrics(dd_run_check, aggregator, dd_environment):
     for metric_name in SUPERVISOR_METRICS + WORKER_METRICS:
         aggregator.assert_metric(metric_name, at_least=1)
 
-    aggregator.assert_metrics_using_metadata(get_metadata_metrics(), check_symmetric_inclusion=True)
+    aggregator.assert_metrics_using_metadata(
+        get_metadata_metrics(), check_submission_type=True, check_symmetric_inclusion=True
+    )
     aggregator.assert_service_check('xinference.openmetrics.health', ServiceCheck.OK)

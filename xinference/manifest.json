@@ -41,7 +41,10 @@
       },
       "metrics": {
         "prefix": "xinference.",
-        "check": "xinference.model.requests.count",
+        "check": [
+          "xinference.supervisor.uptime",
+          "xinference.model.requests.count"
+        ],
         "metadata_path": "metadata.csv"
       },
       "service_checks": {

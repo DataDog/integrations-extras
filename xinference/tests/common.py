@@ -4,6 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Reported by the supervisor (or xinference-local) on the API port.
 SUPERVISOR_METRICS = [
+    'xinference.api.exceptions.count',
     'xinference.api.requests.count',
     'xinference.api.responses.by_status.count',
     'xinference.api.responses.count',
