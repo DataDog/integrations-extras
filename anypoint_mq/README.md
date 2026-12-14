@@ -44,10 +44,10 @@ This integration collects the following data:
    ```
 
 3. Restrict network access to the exporter. Its HTTP server has no
-   authentication, and its `/api/loader/*` routes can publish messages to queues
-   and purge them. Bind it to localhost or a private interface, or firewall the
-   port so that only the Datadog Agent can reach it, and disable the loader
-   routes if you do not need them.
+   authentication of its own, so bind it to localhost or a private interface, or
+   firewall the port so that only the Datadog Agent can reach it. The exporter's
+   demo loader routes, which can modify queue contents, are disabled by default
+   and are not needed for metrics collection.
 
 4. Install the integration on your Agent host:
 
