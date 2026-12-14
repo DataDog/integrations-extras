@@ -26,8 +26,16 @@ This integration collects the following data:
    the Anypoint Platform APIs and your Datadog Agent. A Docker image and
    configuration reference are provided in the repository.
 
-2. Create an Anypoint Platform [connected app][2] with read access to MQ
-   statistics, and supply its credentials to the exporter:
+2. Create an Anypoint Platform [connected app][2] with the following scopes, and
+   supply its credentials to the exporter:
+
+   - **View Environment** and **View Organization**: discovery of organizations,
+     environments, queues, and exchanges.
+   - **Anypoint MQ Admin** and **Anypoint MQ Stats**: queue and exchange metrics.
+
+   The `anypoint_mq.usage.*` and `anypoint_mq.org_usage.*` metrics are read from an
+   organization-level endpoint. Without organization administrator access, those
+   metric groups are not collected while the rest continue to work.
 
    ```text
    ANYPOINT_CLIENT_ID=<CLIENT_ID>
@@ -35,7 +43,13 @@ This integration collects the following data:
    ANYPOINT_ORG_ID=<ORGANIZATION_ID>
    ```
 
-3. Install the integration on your Agent host:
+3. Restrict network access to the exporter. Its HTTP server has no
+   authentication, and its `/api/loader/*` routes can publish messages to queues
+   and purge them. Bind it to localhost or a private interface, or firewall the
+   port so that only the Datadog Agent can reach it, and disable the loader
+   routes if you do not need them.
+
+4. Install the integration on your Agent host:
 
    ```shell
    datadog-agent integration install -t datadog-anypoint_mq==<INTEGRATION_VERSION>
@@ -50,11 +64,16 @@ This integration collects the following data:
    init_config:
 
    instances:
-     - openmetrics_endpoint: http://<EXPORTER_HOST>:8080/actuator/prometheus
+     - openmetrics_endpoint: http://<EXPORTER_HOST>:9101/actuator/prometheus
+       min_collection_interval: 300
    ```
 
-   Anypoint MQ publishes statistics on a one-minute cadence, so collecting more
-   frequently than that returns repeated samples.
+   The exporter listens on port `9101` by default, configurable with its `PORT`
+   environment variable.
+
+   The exporter refreshes its metrics every `SCRAPE_INTERVAL_SECONDS` (300 by
+   default), so `min_collection_interval` is set to match. Collecting more
+   frequently returns the same values repeatedly.
 
 2. [Restart the Agent][3].
 

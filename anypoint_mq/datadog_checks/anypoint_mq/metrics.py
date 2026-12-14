@@ -24,6 +24,10 @@ METRIC_MAP = {
     'anypoint_mq_queue_messages_received': 'queue.messages_received',
     'anypoint_mq_queue_messages_acked': 'queue.messages_acked',
     'anypoint_mq_queue_dequeue_rate_percent': 'queue.dequeue_rate_percent',
+    # Emitted only when the Anypoint MQ statistics API returns a queue size;
+    # the exporter guards on `stats.getQueueSize() != null`. Absent from the
+    # test fixture because every queue in that organization was empty.
+    'anypoint_mq_queue_size_bytes': 'queue.size_bytes',
     # Messages seen in two consecutive non-destructive browses of the same queue,
     # i.e. sitting unconsumed. Mirrors MuleSoft's q-qmsg-detect-stale-messages.
     'anypoint_mq_queue_stale_messages': 'queue.stale_messages',

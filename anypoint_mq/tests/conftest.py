@@ -13,7 +13,7 @@ HERE = get_here()
 
 # The exporter's Prometheus endpoint. For unit tests this is never contacted;
 # responses are served from tests/fixtures/metrics.txt.
-MOCKED_ENDPOINT = 'http://anypoint-mq-exporter:8080/actuator/prometheus'
+MOCKED_ENDPOINT = 'http://anypoint-mq-exporter:9101/actuator/prometheus'
 
 
 @pytest.fixture

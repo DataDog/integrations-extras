@@ -156,7 +156,7 @@
         "type": "timeseries",
         "requests": [
           {
-            "q": "sum:anypoint_mq.scrape.errors.count{$environment,$region}.as_count()",
+            "q": "sum:anypoint_mq.scrape.errors.count{*}.as_count()",
             "display_type": "bars",
             "style": {
               "palette": "warm",
@@ -174,7 +174,7 @@
         "type": "timeseries",
         "requests": [
           {
-            "q": "avg:anypoint_mq.scrape.duration_seconds.quantile{$environment,$region}",
+            "q": "avg:anypoint_mq.scrape.duration_seconds.max{*}",
             "display_type": "line",
             "style": {
               "palette": "grey",
