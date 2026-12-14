@@ -51,6 +51,13 @@ They are count metrics, so summing them gives the traffic over any time range.
 
 Container metrics from Modal Sandboxes include the `sandbox_id` tag.
 
+LLM serving metrics are available for some environments. They are aggregated
+per Function each minute:
+`modal.llm.time_to_first_token`, `modal.llm.time_per_output_token`, and
+`modal.llm.e2e_latency` (latency histograms, in seconds), `modal.llm.tokens`
+(a count, tagged `token_type:input` or `token_type:output`), and
+`modal.managed.gpu.count`.
+
 
 ## Uninstallation
 

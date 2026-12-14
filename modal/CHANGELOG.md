@@ -1,5 +1,11 @@
 # CHANGELOG - Modal
 
+## 1.10.0 / 2026-12-10
+
+***Added***:
+
+* LLM serving metrics, available for some environments: time to first token, time per output token, end-to-end latency, tokens, and GPU count
+
 ## 1.9.0 / 2026-11-24
 
 ***Added***:
