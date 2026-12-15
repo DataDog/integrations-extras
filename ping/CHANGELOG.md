@@ -1,5 +1,11 @@
 # CHANGELOG - Ping
 
+## 1.1.0 / 2026-12-15
+
+***Added***:
+
+* Add support for setting ``timeout``, ``collect_response_time`` and ``tags`` in ``init_config`` as defaults for every instance. An instance's own ``timeout`` and ``collect_response_time`` override these defaults, and its ``tags`` are combined with the ``init_config`` tags. This makes it easier to configure many hosts with the same options ([#PR](https://github.com/DataDog/integrations-extras/pull/PR)).
+
 ## 1.0.5 / 2026-11-26
 
 ***Fixed***:

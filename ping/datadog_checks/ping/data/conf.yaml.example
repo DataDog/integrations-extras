@@ -1,5 +1,31 @@
+## All options defined here are available to all instances.
+#
 init_config:
 
+    ## @param collect_response_time - boolean - optional - default: false
+    ## Default for every instance: reports network.ping.response_time in ms if true.
+    ## An instance's own `collect_response_time` overrides this value.
+    #
+    # collect_response_time: false
+
+    ## @param timeout - float - optional - default: 4.0
+    ## Default timeout in seconds for every instance.
+    ## An instance's own `timeout` overrides this value.
+    #
+    # timeout: 4.0
+
+    ## @param tags - list of key:value elements - optional
+    ## List of tags to attach to every metric and service check emitted by all instances.
+    ## These tags are combined with each instance's own `tags`.
+    ##
+    ## Learn more about tagging: https://docs.datadoghq.com/tagging/
+    #
+    # tags:
+    #   - <KEY_1>:<VALUE_1>
+    #   - <KEY_2>:<VALUE_2>
+
+## Every instance is scheduled independently of the others.
+#
 instances:
 
     ## @param host - string - required
@@ -8,17 +34,18 @@ instances:
   - host: <HOST_NAME>
 
     ## @param collect_response_time - boolean - optional - default: false
-    ## Reports network.ping.response_time in ms if true
+    ## Reports network.ping.response_time in ms if true. Overrides `collect_response_time` in init_config.
     #
     # collect_response_time: false
 
     ## @param timeout - float - optional - default: 4.0
-    ## Timeout in seconds
+    ## Timeout in seconds. Overrides `timeout` in init_config.
     #
     # timeout: 4.0
 
     ## @param tags - list of key:value elements - optional
     ## List of tags to attach to every metric, event and service check emitted by this integration.
+    ## These tags are added to the `tags` in init_config.
     ##
     ## Learn more about tagging: https://docs.datadoghq.com/tagging/
     #

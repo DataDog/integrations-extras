@@ -15,10 +15,12 @@ class PingCheck(AgentCheck):
     WINDOWS_OUTPUT_ENCODING = "oem"
 
     def _load_conf(self, instance):
-        # Fetches the conf
-        timeout = int(instance.get("timeout", 4))
-        response_time = instance.get("collect_response_time", False)
-        custom_tags = instance.get("tags", [])
+        # Options set in init_config are defaults for every instance; an instance's own value wins.
+        init_config = self.init_config or {}
+        timeout = int(instance.get("timeout", init_config.get("timeout", 4)))
+        response_time = instance.get("collect_response_time", init_config.get("collect_response_time", False))
+        # Tags from init_config and the instance are combined into a new list, leaving the config's lists unchanged.
+        custom_tags = list(init_config.get("tags") or []) + list(instance.get("tags") or [])
 
         host = instance.get("host", None)
         if host is None:
