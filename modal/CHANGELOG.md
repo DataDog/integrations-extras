@@ -7,6 +7,8 @@
 * Queued and running request metrics for Servers
 * Input queue time metric, which Servers that queue requests also send
 * Queue outcome tag on input event metrics
+* Pending and running input metrics for Functions
+* Cold start time metric for inputs
 
 ## 1.9.0 / 2026-11-24
 

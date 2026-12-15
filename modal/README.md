@@ -58,6 +58,10 @@ event metrics from a Server that queues requests include the `queue_outcome` tag
 records whether a request was dispatched to a container, refused because the queue was
 full or timed out, passed through a container's refusal, or abandoned by the client.
 
+`modal.function.pending_inputs` and `modal.function.running_inputs` report the inputs
+waiting to run and running on a Modal Function, and `modal.input_events.coldstart_time_us`
+reports the cold start time of the container each input ran on.
+
 
 ## Uninstallation
 
