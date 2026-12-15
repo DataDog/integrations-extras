@@ -8,11 +8,12 @@ init_config:
     #
     # collect_response_time: false
 
-    ## @param timeout - float - optional - default: 4.0
-    ## Default timeout in seconds for every instance.
+    ## @param timeout - integer - optional - default: 4
+    ## Default timeout in whole seconds for every instance.
+    ## Decimal values are truncated to whole seconds (for example, 2.5 becomes 2).
     ## An instance's own `timeout` overrides this value.
     #
-    # timeout: 4.0
+    # timeout: 4
 
     ## @param tags - list of key:value elements - optional
     ## List of tags to attach to every metric and service check emitted by all instances.
@@ -38,10 +39,11 @@ instances:
     #
     # collect_response_time: false
 
-    ## @param timeout - float - optional - default: 4.0
-    ## Timeout in seconds. Overrides `timeout` in init_config.
+    ## @param timeout - integer - optional - default: 4
+    ## Timeout in whole seconds. Overrides `timeout` in init_config.
+    ## Decimal values are truncated to whole seconds (for example, 2.5 becomes 2).
     #
-    # timeout: 4.0
+    # timeout: 4
 
     ## @param tags - list of key:value elements - optional
     ## List of tags to attach to every metric, event and service check emitted by this integration.
