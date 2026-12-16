@@ -52,13 +52,11 @@ On the **Configure Vercel for Serverless** page, complete the following steps:
 
    If the **Traces** section shows a single sampling rate and environment setting instead of a project list, Datadog doesn't have permission to read your Vercel projects. Do one of the following:
    - To configure traces per project, accept the updated Datadog integration permissions that Vercel sends to your email, then return to this page.
-   - To apply one setting to all projects, set the sampling rate and environments. **Note**: Saving all-project settings replaces any per-project trace settings.
+   - To apply one setting to all projects, set the sampling rate and environments.
 
    To change sampling rates or environments for individual projects, see [Configure per-project trace settings](#configure-per-project-trace-settings).
 
 6. Select **Add Integration**. Datadog automatically sets the `DD_API_KEY` and `DD_SITE` environment variables on your selected Vercel project(s) so they can report telemetry to Datadog without additional configuration. **Note:** Your Vercel project(s) may need to be redeployed for these environment variables to take effect. The **Vercel Integration Setup** status page opens and confirms that data is flowing into Datadog. From there you can navigate to the Vercel Monitoring summary, the out-of-the-box dashboard, the Log Explorer, the Trace Explorer, and Real User Monitoring.
-
-**Note:** Vercel Log Drains and Trace Drains are billed by Vercel. See the Vercel documentation for [Log Drains][10] and [Trace Drains][13].
 
 ### Configure per-project trace settings
 
@@ -70,6 +68,8 @@ By default, each project with traces on uses 100% sampling for both **Production
 4. Select **Apply**.
 
 To change several projects at once, select their checkboxes, then select **Turn on traces**, **Turn off traces**, or **Edit settings**. In **Edit settings**, any field you leave unchanged keeps each project's current value.
+
+**Note:** Vercel Log Drains and Trace Drains are billed by Vercel. See the Vercel documentation for [Log Drains][10] and [Trace Drains][13].
 
 ## Data Collected
 
