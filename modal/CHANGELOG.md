@@ -1,8 +1,10 @@
 # CHANGELOG - Modal
 
-## Unreleased
+## 1.10.0 / 2026-12-10
 
-* Add a separate account for model inference in AI Gateway and Agent Observability. It stores a Modal Proxy Token and an optional direct endpoint URL.
+***Added***:
+
+* LLM serving metrics, available for some environments: time to first token, time per output token, end-to-end latency, tokens, and GPU count
 
 ## 1.9.0 / 2026-11-24
 
