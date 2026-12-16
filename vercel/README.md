@@ -66,7 +66,7 @@ By default, each project with traces on uses 100% sampling for both **Production
 
 1. On the **Configure Vercel for Serverless** page, in the **Traces** section, find the project. Search by name or filter the table by trace status.
 2. Select the pencil icon on the project's row.
-3. In the side panel, set the **Trace sampling rate** (1–100%) and the **Environments** (**Production**, **Preview**, or both; at least one is required).
+3. In the side panel, set the **Trace sampling rate** (1-100%) and the **Environments** (**Production**, **Preview**, or both; at least one is required).
 4. Select **Apply**.
 
 To change several projects at once, select their checkboxes, then select **Turn on traces**, **Turn off traces**, or **Edit settings**. In **Edit settings**, any field you leave unchanged keeps each project's current value.
