@@ -1,5 +1,11 @@
 # CHANGELOG - Modal
 
+## 1.11.0 / 2026-12-16
+
+***Added***:
+
+* CPU pressure, CPU limit, and memory limit metrics
+
 ## 1.10.0 / 2026-12-10
 
 ***Added***:
