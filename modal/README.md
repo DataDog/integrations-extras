@@ -6,13 +6,13 @@
 queues, and much more. This integration collects logs (stdout/stderr logging
 from your modal applications, or audit logs for your account) that you can
 visualize through Datadog dashboards and set up alerts for with Datadog
-monitors. You can also save Modal credentials for model inference in AI Gateway and Agent Observability.
+monitors. Organizations with inference setup enabled can also save Modal credentials for model inference in AI Gateway and Agent Observability.
 
 ## Setup
 
 ### Logs and metrics
 
-Use **Logs & metrics** to authorize Modal to send telemetry to Datadog. You can configure model inference independently.
+If the Configure page shows multiple tabs, select **Logs & metrics**.
 
 1. Navigate to the [**Modal** tile][2] on the Datadog Integrations page and
    click **Install Integration**.
@@ -26,6 +26,8 @@ Use **Logs & metrics** to authorize Modal to send telemetry to Datadog. You can 
 Logs and metrics from your Modal apps should now start appearing in Datadog.
 
 ### Model inference in AI Gateway and Agent Observability
+
+This option is available only in organizations with Modal inference setup enabled. Telemetry authorization is optional.
 
 1. Create a [Modal Proxy Token](https://modal.com/docs/guide/webhook-proxy-auth) with access to the environment that hosts your model.
 2. On the Modal tile, select **Configure** > **AI Gateway & Agent Observability** and add an account.
