@@ -199,6 +199,25 @@ def test_health_service_check_is_ok(
     aggregator.assert_service_check('anypoint_mq.openmetrics.health', AnypointMqCheck.OK, count=1)
 
 
+def test_queue_size_bytes_is_mapped(
+    dd_run_check: Callable[..., None],
+    aggregator: AggregatorStub,
+    instance: InstanceType,
+    mock_metrics_queue_size: None,
+) -> None:
+    """queue.size_bytes is conditional on the statistics API returning a size.
+
+    It is absent from the main capture because every queue there was empty, so
+    it gets its own fixture rather than going unverified.
+    """
+    _run(dd_run_check, instance)
+
+    aggregator.assert_metric('anypoint_mq.queue.size_bytes', metric_type=aggregator.GAUGE, at_least=1)
+    for tag_prefix in ('queue_name:', 'environment:', 'region:'):
+        aggregator.assert_metric_has_tag_prefix('anypoint_mq.queue.size_bytes', tag_prefix)
+    aggregator.assert_metrics_using_metadata(get_metadata_metrics())
+
+
 def test_unreachable_exporter_reports_critical(
     dd_run_check: Callable[..., None],
     aggregator: AggregatorStub,

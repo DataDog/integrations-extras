@@ -34,6 +34,17 @@ def mock_metrics(mock_http_response: Callable[..., Any]) -> None:
     mock_http_response(file_path=os.path.join(HERE, 'fixtures', 'metrics.txt'))
 
 
+@pytest.fixture
+def mock_metrics_queue_size(mock_http_response: Callable[..., Any]) -> None:
+    """Serve a payload that includes anypoint_mq_queue_size_bytes.
+
+    The exporter only emits that gauge when the statistics API returns a queue
+    size, which it does not for an empty queue, so the main capture has no such
+    series. This companion fixture covers the mapping.
+    """
+    mock_http_response(file_path=os.path.join(HERE, 'fixtures', 'metrics_queue_size.txt'))
+
+
 @pytest.fixture(scope='session')
 def dd_environment() -> Iterator[Any]:
     # End-to-end runs need a reachable exporter. Point E2E_OPENMETRICS_ENDPOINT
