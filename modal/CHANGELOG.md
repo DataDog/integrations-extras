@@ -5,6 +5,7 @@
 ***Added***:
 
 * CPU pressure, CPU limit, and memory limit metrics
+* Container disk usage and disk limit metrics
 
 ## 1.10.0 / 2026-12-10
 
