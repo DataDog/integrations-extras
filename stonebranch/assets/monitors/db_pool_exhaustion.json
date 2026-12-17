@@ -9,7 +9,7 @@
     "name": "[Stonebranch] DB connection pool {{pool.name}} is near capacity on {{endpoint.name}}",
     "type": "query alert",
     "query": "max(last_5m):avg:stonebranch.uc_database_connection_pool.active{*} by {endpoint,pool} / avg:stonebranch.uc_database_connection_pool.max{*} by {endpoint,pool} > 0.95",
-    "message": "The Stonebranch database connection pool {{pool.name}} on {{endpoint.name}} is near or at capacity.\n\nActive connections are {{value}} of the maximum. Consider increasing the pool size or investigating long-running transactions.\n\n@pagerduty @slack-alerts",
+    "message": "The Stonebranch database connection pool {{pool.name}} on {{endpoint.name}} is near or at capacity.\n\nActive connections are {{value}} of the maximum. Consider increasing the pool size or investigating long-running transactions.",
     "tags": ["integration:stonebranch"],
     "options": {
       "thresholds": {

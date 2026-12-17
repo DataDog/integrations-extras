@@ -9,7 +9,7 @@
     "name": "[Stonebranch] Agent {{agent_id.name}} is offline on {{endpoint.name}}",
     "type": "query alert",
     "query": "min(last_5m):avg:stonebranch.uc_agent.status{*} by {endpoint,agent_id} < 1",
-    "message": "Stonebranch Universal Agent {{agent_id.name}} on {{endpoint.name}} is reporting offline status.\n\nVerify the agent process is running and it can connect to the OMS server.\n\n@slack-alerts",
+    "message": "Stonebranch Universal Agent {{agent_id.name}} on {{endpoint.name}} is reporting offline status.\n\nVerify that the agent process is running and that it can connect to the OMS server.",
     "tags": ["integration:stonebranch"],
     "options": {
       "thresholds": {
