@@ -1,5 +1,6 @@
 # Licensed under Simplified BSD License (see LICENSE)
 
+import os
 import platform
 import re
 import subprocess
@@ -14,10 +15,12 @@ class PingCheck(AgentCheck):
     WINDOWS_OUTPUT_ENCODING = "oem"
 
     def _load_conf(self, instance):
-        # Fetches the conf
-        timeout = int(instance.get("timeout", 4))
-        response_time = instance.get("collect_response_time", False)
-        custom_tags = instance.get("tags", [])
+        # Options set in init_config are defaults for every instance; an instance's own value wins.
+        init_config = self.init_config or {}
+        timeout = int(instance.get("timeout", init_config.get("timeout", 4)))
+        response_time = instance.get("collect_response_time", init_config.get("collect_response_time", False))
+        # Tags from init_config and the instance are combined into a new list, leaving the config's lists unchanged.
+        custom_tags = list(init_config.get("tags") or []) + list(instance.get("tags") or [])
 
         host = instance.get("host", None)
         if host is None:
@@ -71,7 +74,12 @@ class PingCheck(AgentCheck):
         if platform.system() == "Windows":
             lines, err, retcode = self._exec_ping_windows(command, subprocess_timeout)
         else:
-            lines, err, retcode = get_subprocess_output(command, self.log, raise_on_empty_output=True)
+            # Force the C locale so ping's output is in English regardless of the Agent's LANG;
+            # the response-time regexes below only understand the untranslated output.
+            # The Agent replaces the whole environment when env is given, so copy it first.
+            env = dict(os.environ)
+            env["LC_ALL"] = "C"
+            lines, err, retcode = get_subprocess_output(command, self.log, raise_on_empty_output=True, env=env)
 
         self.log.debug("ping returned %s - %s - %s", retcode, lines, err)
         if retcode != 0:

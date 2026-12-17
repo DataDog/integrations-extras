@@ -1,3 +1,4 @@
+import os
 import platform
 import subprocess
 
@@ -7,6 +8,7 @@ import pytest
 from datadog_checks.base import AgentCheck
 from datadog_checks.base.errors import CheckException
 from datadog_checks.ping import PingCheck
+from datadog_checks.ping import ping as ping_module
 
 WINDOWS_GERMAN_OUTPUT = (
     "Ping wird ausgeführt für 127.0.0.1 mit 32 Bytes Daten:\r\nAntwort von 127.0.0.1: Bytes=32 Zeit=3ms TTL=117\r\n"
@@ -81,6 +83,75 @@ def test_localized_output(aggregator, instance_response_time):
     aggregator.assert_metric("network.ping.can_connect", value=1)
     aggregator.assert_metric("network.ping.response_time", value=3)
     aggregator.assert_all_metrics_covered()
+
+
+def test_init_config_defaults_apply_to_instances(aggregator):
+    init_config = {"timeout": 2, "collect_response_time": True, "tags": ["site:tokyo"]}
+    instance = {"host": "127.0.0.1"}
+    check = PingCheck("ping", init_config, [instance])
+
+    with mock.patch.object(check, "_exec_ping", return_value=mock_exec_ping()) as exec_ping:
+        check.check(instance)
+
+    exec_ping.assert_called_once_with(2, "127.0.0.1")
+    tags = ["site:tokyo", "target_host:127.0.0.1"]
+    aggregator.assert_service_check("network.ping.can_connect", AgentCheck.OK, tags=tags)
+    aggregator.assert_metric("network.ping.can_connect", value=1, tags=tags)
+    aggregator.assert_metric("network.ping.response_time", value=0.093, tags=tags)
+    aggregator.assert_all_metrics_covered()
+
+
+def test_instance_options_override_init_config(aggregator):
+    init_config = {"timeout": 2, "collect_response_time": True}
+    instance = {"host": "127.0.0.1", "timeout": 5, "collect_response_time": False}
+    check = PingCheck("ping", init_config, [instance])
+
+    with mock.patch.object(check, "_exec_ping", return_value=mock_exec_ping()) as exec_ping:
+        check.check(instance)
+
+    exec_ping.assert_called_once_with(5, "127.0.0.1")
+    aggregator.assert_metric("network.ping.can_connect", value=1)
+    aggregator.assert_metric("network.ping.response_time", count=0)
+    aggregator.assert_all_metrics_covered()
+
+
+def test_init_config_tags_are_combined_with_instance_tags(aggregator):
+    init_config = {"tags": ["site:tokyo"]}
+    instance = {"host": "127.0.0.1", "tags": ["team:network"]}
+    check = PingCheck("ping", init_config, [instance])
+
+    with mock.patch.object(check, "_exec_ping", return_value=mock_exec_ping()):
+        check.check(instance)
+        check.check(instance)
+
+    tags = ["site:tokyo", "team:network", "target_host:127.0.0.1"]
+    aggregator.assert_service_check("network.ping.can_connect", AgentCheck.OK, tags=tags, count=2)
+    aggregator.assert_metric("network.ping.can_connect", value=1, tags=tags, count=2)
+    # The configured lists are not modified when the check adds its own tags.
+    assert init_config["tags"] == ["site:tokyo"]
+    assert instance["tags"] == ["team:network"]
+
+
+def test_unix_ping_runs_with_c_locale(monkeypatch):
+    # ping translates its output (e.g. "time=" -> "時間=" and "ms" -> "ミリ秒" under ja_JP),
+    # which the response-time regexes can't parse, so the check must force the C locale.
+    monkeypatch.setenv("LANG", "ja_JP.UTF-8")
+    monkeypatch.setenv("LC_ALL", "ja_JP.UTF-8")
+    check = PingCheck("ping", {}, {})
+    subprocess_mock = mock.Mock(return_value=(mock_exec_ping(), "", 0))
+    with (
+        mock.patch.object(platform, "system", return_value="Linux"),
+        mock.patch.object(ping_module, "get_subprocess_output", subprocess_mock),
+    ):
+        check._exec_ping(4, "127.0.0.1")
+
+    env = subprocess_mock.call_args.kwargs["env"]
+    assert env["LC_ALL"] == "C"
+    # The Agent replaces the whole environment when env is given, so the rest must be kept.
+    assert env["PATH"] == os.environ["PATH"]
+    assert env["LANG"] == "ja_JP.UTF-8"
+    # Only the child process gets the C locale; the Agent's own environment is untouched.
+    assert os.environ["LC_ALL"] == "ja_JP.UTF-8"
 
 
 def test_windows_oem_decode():
