@@ -1,5 +1,11 @@
 # CHANGELOG - Modal
 
+## 1.11.0 / 2026-12-17
+
+***Added***:
+
+* Container disk usage and disk limit metrics
+
 ## 1.10.0 / 2026-12-10
 
 ***Added***:
