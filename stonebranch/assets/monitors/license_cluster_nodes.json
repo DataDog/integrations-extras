@@ -9,7 +9,7 @@
     "name": "[Stonebranch] Cluster node license utilization is high on {{endpoint.name}}",
     "type": "query alert",
     "query": "max(last_15m):avg:stonebranch.uc_license.cluster_nodes.used{*} by {endpoint} / avg:stonebranch.uc_license.cluster_nodes.max{*} by {endpoint} > 0.95",
-    "message": "Stonebranch cluster node license utilization on {{endpoint.name}} has exceeded the threshold.\n\nCurrent utilization is {{value}}. Contact Stonebranch if additional cluster nodes are needed.\n\n@slack-alerts",
+    "message": "Stonebranch cluster node license utilization on {{endpoint.name}} has exceeded the threshold.\n\nCurrent utilization is {{value}}. Contact Stonebranch if additional cluster nodes are needed.",
     "tags": ["integration:stonebranch"],
     "options": {
       "thresholds": {

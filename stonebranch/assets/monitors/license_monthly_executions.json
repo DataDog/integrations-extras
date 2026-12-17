@@ -9,7 +9,7 @@
     "name": "[Stonebranch] Monthly execution license utilization is high on {{endpoint.name}}",
     "type": "query alert",
     "query": "max(last_15m):avg:stonebranch.uc_license.monthly_executions.used{*} by {endpoint} / avg:stonebranch.uc_license.monthly_executions.max{*} by {endpoint} > 0.95",
-    "message": "Stonebranch monthly execution license utilization on {{endpoint.name}} has exceeded the threshold.\n\nCurrent utilization is {{value}}. The license resets at the start of the next billing month. Contact Stonebranch for a temporary extension if needed.\n\n@pagerduty @slack-alerts",
+    "message": "Stonebranch monthly execution license utilization on {{endpoint.name}} has exceeded the threshold.\n\nCurrent utilization is {{value}}. The license resets at the start of the next billing month. Contact Stonebranch for a temporary extension if needed.",
     "tags": ["integration:stonebranch"],
     "options": {
       "thresholds": {

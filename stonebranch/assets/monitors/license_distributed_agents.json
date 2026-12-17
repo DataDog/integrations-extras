@@ -9,7 +9,7 @@
     "name": "[Stonebranch] Distributed agent license utilization is high on {{endpoint.name}}",
     "type": "query alert",
     "query": "max(last_15m):avg:stonebranch.uc_license.agents_distributed.used{*} by {endpoint} / avg:stonebranch.uc_license.agents_distributed.max{*} by {endpoint} > 0.95",
-    "message": "Stonebranch distributed agent license utilization on {{endpoint.name}} has exceeded the threshold.\n\nCurrent utilization is {{value}}. Review active agents and consider decommissioning unused ones or upgrading the license.\n\n@slack-alerts",
+    "message": "Stonebranch distributed agent license utilization on {{endpoint.name}} has exceeded the threshold.\n\nCurrent utilization is {{value}}. Review active agents and consider decommissioning unused ones or upgrading the license.",
     "tags": ["integration:stonebranch"],
     "options": {
       "thresholds": {

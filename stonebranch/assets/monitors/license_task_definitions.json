@@ -9,7 +9,7 @@
     "name": "[Stonebranch] Task definition license utilization is high on {{endpoint.name}}",
     "type": "query alert",
     "query": "max(last_15m):avg:stonebranch.uc_license.task_definitions.used{*} by {endpoint} / avg:stonebranch.uc_license.task_definitions.max{*} by {endpoint} > 0.95",
-    "message": "Stonebranch task definition license utilization on {{endpoint.name}} has exceeded the threshold.\n\nCurrent utilization is {{value}}. Archive or delete unused task definitions or contact Stonebranch to increase the licensed limit.\n\n@slack-alerts",
+    "message": "Stonebranch task definition license utilization on {{endpoint.name}} has exceeded the threshold.\n\nCurrent utilization is {{value}}. Archive or delete unused task definitions or contact Stonebranch to increase the licensed limit.",
     "tags": ["integration:stonebranch"],
     "options": {
       "thresholds": {

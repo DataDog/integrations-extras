@@ -6,35 +6,38 @@ Stonebranch Universal Automation Center (UAC) is an enterprise workload automati
 
 The Stonebranch integration collects metrics from the Universal Controller (UC) Prometheus endpoint. Operations, SRE, and platform teams can use these metrics in Datadog to monitor automation health, execution activity, and system capacity.
 
-The integration automatically collects a curated set of core UC metrics and supports optional metric groups for deeper JVM, process, and license-level insights. Metrics are enriched with labels emitted by the UC, enabling Datadog users to build workflow-, agent-, and controller-centric views and dashboards.
+The integration collects a curated set of core UC metrics by default and supports optional metric groups for JVM, process, and license metrics. Metrics include the labels that the UC emits, so you can build workflow-, agent-, and controller-centric dashboards.
 
 The integration collects the following Datadog telemetry types:
-- **Metrics**: Task executions, workflow outcomes, agent and OMS status, controller health, database pools, and license usage.
+- **Metrics**: Task executions, workflow outcomes, agent and Opswise Message Service (OMS) status, controller health, database pools, and license usage.
 
-With this integration, teams can proactively detect automation failures, capacity constraints, and infrastructure issues impacting workload execution.
+With this integration, teams can proactively detect automation failures, capacity constraints, and infrastructure issues that affect workload execution.
 
 
 ## Setup
 
-The Stonebranch check is not included in the [Datadog Agent][1] package and must be installed separately.
+The Stonebranch check is not included in the [Datadog Agent][1] package, so you need to install it.
 
 ### Installation
 
-Install the Stonebranch integration using the Datadog Agent integration command.  
+For Agent v7.21+ / v6.21+, follow these instructions to install the Stonebranch check on your host. See [Use Community Integrations][4] to install with the Docker Agent or earlier versions of the Agent.
 
-1. Run the following command to install the integration:
-```shell
-   datadog-agent integration install -t datadog-stonebranch==<VERSION>
-```
+1. Run the following command to install the Agent integration:
+
+   ```shell
+   datadog-agent integration install -t datadog-stonebranch==<INTEGRATION_VERSION>
+   ```
+
+2. Configure your integration similar to core integrations. See the Configuration section for details.
 
 ### Configuration
 
 1. Edit the `stonebranch.d/conf.yaml` file in the `conf.d/` directory of your Datadog Agent configuration.
 
-   The Universal Controller exposes metrics via its Prometheus endpoint and the Agent must be able to authenticate to it.
+   The Universal Controller exposes metrics through its Prometheus endpoint, and the Agent must be able to authenticate to it.
 
    Minimal configuration example:
-```yaml
+   ```yaml
    instances:
      - openmetrics_endpoint: https://stonebranch.controller/uc/resources/metrics
 
@@ -49,26 +52,17 @@ Install the Stonebranch integration using the Datadog Agent integration command.
        tags:
          - env:prod
          - service:stonebranch
-```
+   ```
 
-   * Default metrics are always collected.
-   * Optional metric groups can be enabled using `metric_groups`.
-   * Individual metrics can be excluded using `exclude_metric_names`.
+   * Default metrics are collected unless excluded with `exclude_metric_names`.
+   * Optional metric groups are enabled with `metric_groups`.
 
-   See the sample `stonebranch.d/conf.yaml.example` file for the full list of available configuration options and check the [Stonebranch documentation][2] for the complete list of available metrics.
+   See the [sample stonebranch.d/conf.yaml][5] for all available configuration options. For the complete list of metrics that the UC provides, see the [Stonebranch documentation][2].
 
 2. Restart the Datadog Agent.
 
 
-### Validation
-
-Run the Agent status command and verify that `stonebranch` appears under the **Checks** section:
-```shell
-datadog-agent status
-```
-
-
-## Metric Groups (Opt-in)
+### Metric groups
 
 The Stonebranch integration always collects a curated set of core Universal Automation Center (UAC) metrics by default. These metrics provide visibility into task execution, workflows, controller health, agents, OMS connectivity, and overall system status.
 
@@ -76,20 +70,17 @@ Additional metrics are organized into **opt-in metric groups**. These groups all
 
 Metric groups are enabled using the `metric_groups` option in the instance configuration.
 
-### Available Metric Groups
+#### Available metric groups
 
 The following metric groups are supported:
 
-* **jvm**
-  Collects JVM-level metrics for the Universal Controller, including thread counts and memory usage.
+* `jvm`: Collects JVM-level metrics for the Universal Controller, including thread counts and memory usage.
 
-* **process**
-  Collects operating system process metrics such as CPU usage, resident memory, and open file descriptors for controller processes.
+* `process`: Collects operating system process metrics such as CPU usage, resident memory, and open file descriptors for controller processes.
 
-* **license_details**
-  Collects detailed license consumption metrics, including agent counts, cluster nodes, task definitions, and monthly execution usage.
+* `license_details`: Collects detailed license consumption metrics, including agent counts, cluster nodes, task definitions, and monthly execution usage.
 
-### Enabling Metric Groups
+#### Enable metric groups
 
 To enable one or more metric groups, add the `metric_groups` option to your instance configuration:
 ```yaml
@@ -107,9 +98,9 @@ instances:
 
 Metric groups are additive. When enabled, the metrics in the selected groups are collected in addition to the default Stonebranch metrics.
 
-### Excluding Individual Metrics
+#### Exclude individual metrics
 
-If you want to exclude specific metrics after defaults and metric groups have been expanded, use the `exclude_metric_names` option:
+To exclude specific metrics, use the `exclude_metric_names` option:
 ```yaml
 exclude_metric_names:
   - uc_build_info
@@ -117,11 +108,14 @@ exclude_metric_names:
 
 This option removes metrics by exact Prometheus metric name and is applied after all default and group-based metrics have been selected.
 
-### Notes
+The `exclude_metric_names` option and other OpenMetrics filtering options, such as regex-based exclusions and label-based filtering, are described in the sample configuration file.
 
-* Default Stonebranch metrics are collected unless explicitly excluded using `exclude_metric_names`.
-* Metric groups are optional and disabled unless explicitly configured.
-* Advanced OpenMetrics filtering options (such as regex-based exclusions and label-based filtering) are available through standard OpenMetrics configuration options. See the sample configuration file for details.
+### Validation
+
+Run the Agent status command and verify that `stonebranch` appears under the **Checks** section:
+```shell
+datadog-agent status
+```
 
 
 ## Data Collected
@@ -136,13 +130,25 @@ Optional metric groups provide additional coverage:
 * Process-level resource metrics
 * License consumption and capacity metrics
 
-See `metadata.csv` for the complete list of metrics exposed by this integration.
+See [metadata.csv][6] for a list of metrics provided by this integration.
+
+### Events
+
+The Stonebranch integration does not include any events.
+
+### Service Checks
+
+See [service_checks.json][7] for a list of service checks provided by this integration.
 
 ## Support
 
 Need help? Contact [Stonebranch support][3].
 
 
-[1]: https://github.com/DataDog/integrations-extras
+[1]: /account/settings/agent/latest
 [2]: https://stonebranchdocs.atlassian.net/wiki/spaces/UC79/pages/1614446871/Universal+Controller+-+Provided+Metrics
 [3]: https://www.stonebranch.com/contact
+[4]: https://docs.datadoghq.com/agent/guide/use-community-integrations/
+[5]: https://github.com/DataDog/integrations-extras/blob/master/stonebranch/datadog_checks/stonebranch/data/conf.yaml.example
+[6]: https://github.com/DataDog/integrations-extras/blob/master/stonebranch/metadata.csv
+[7]: https://github.com/DataDog/integrations-extras/blob/master/stonebranch/assets/service_checks.json
