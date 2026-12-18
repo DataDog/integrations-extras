@@ -22,7 +22,7 @@ The Datadog integration is available in the AuthZed Dashboard under the "Setting
 5.  Enter your [Datadog site][3] if different from the default.
 6.  Click **Save**.
 
-To ensure that the dashboard graph for latency correctly shows the p50, p95, and p99 latencies, you'll also need to set the **Percentiles** setting for the `authzed.grpc.server_handling` metric in the **Metrics Summary** view to **ON**. 
+To ensure that the dashboard graph for latency correctly shows the p50, p95, and p99 latencies, set the **Percentiles** setting for the `authzed.grpc.server_handling` metric in the **Metrics Summary** view to **ON**. 
 
 You should see metrics start to flow to Datadog shortly thereafter. If you don't, contact [our support][4].
 
