@@ -13,14 +13,14 @@ concurrency:
 
 jobs:
   test:
-    uses: DataDog/integrations-core/.github/workflows/pr-test.yml@b466d14c32e86debf258fdef76034c19c23fc762
+    uses: DataDog/integrations-core/.github/workflows/pr-test.yml@1fb857bee700942af9f025ad55f93a9e23207332
     with:
       repo: extras
       python-version: "3.13"
       ddev-version: "==21.0.0"
     secrets: inherit
     permissions:
-       # needed for dd-sts-action in test-target.yml, allows the action to get a JWT signed by Github
+       # needed for Datadog WIF in test-target.yml, allows the action to get a JWT signed by Github
        id-token: write
        # needed for compute-matrix in test-target.yml
        contents: read
