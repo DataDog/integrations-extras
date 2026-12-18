@@ -39,17 +39,18 @@ jobs:
         merge-multiple: false
 
     - name: Get Datadog credentials
-      id: dd-sts
+      id: dd-wif
       continue-on-error: true
-      uses: DataDog/dd-sts-action@2e8187910199bd93129520183c093e19aa585c75 # v1.0.0
+      uses: DataDog/datadog-workload-identity-federation-github-action/intake@c99aa70b13689969f606ae732c7f9eaaeb44cd70 # v1.1.0
       with:
-        policy: integrations-extras
+        org_uuid: ${{ secrets.DATADOG_ORG_UUID }}
+        exchange_retries: 5
     - name: Upload coverage to Datadog
-      if: steps.dd-sts.outputs.api_key != ''
+      if: steps.dd-wif.outputs.api_key != ''
       continue-on-error: true
       uses: DataDog/coverage-upload-github-action@9bbbf86d16f7db1b14c5b885e61cf0d96053686a # v1.0.0
       with:
-        api_key: ${{ steps.dd-sts.outputs.api_key }}
+        api_key: ${{ steps.dd-wif.outputs.api_key }}
         files: coverage-reports
         format: cobertura
 
