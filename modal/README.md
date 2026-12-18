@@ -49,6 +49,10 @@ when a workload is scheduled onto a newer GPU.
 each container sent and received over the network during each sample window.
 They are count metrics, so summing them gives the traffic over any time range.
 
+`modal.disk.usage` reports the bytes written to each container's disk, which
+count toward its disk limit, and `modal.disk.limit` reports that limit. Usage
+excludes the base image, Volumes, and Cloud Bucket Mounts.
+
 Container metrics from Modal Sandboxes include the `sandbox_id` tag.
 
 LLM serving metrics are available for some environments. They are aggregated
