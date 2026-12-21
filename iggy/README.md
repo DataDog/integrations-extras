@@ -89,7 +89,7 @@ If the check reports `401 Client Error`, the token is missing, expired, or delet
 
 ## Support
 
-Need help? Contact [Datadog support][11].
+Need help? Contact [Apache Iggy support][11].
 
 [1]: https://iggy.apache.org
 [2]: https://docs.datadoghq.com/agent/guide/use-community-integrations/
@@ -101,4 +101,4 @@ Need help? Contact [Datadog support][11].
 [8]: https://docs.datadoghq.com/agent/guide/agent-commands/#agent-status-and-information
 [9]: https://github.com/DataDog/integrations-extras/blob/master/iggy/metadata.csv
 [10]: https://github.com/DataDog/integrations-extras/blob/master/iggy/assets/service_checks.json
-[11]: https://docs.datadoghq.com/help/
+[11]: https://iggy.apache.org/community/
