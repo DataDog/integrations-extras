@@ -1,0 +1,584 @@
+# HELP http_requests total count of http_requests.
+# TYPE http_requests counter
+http_requests_total 11
+# HELP streams total count of streams.
+# TYPE streams gauge
+streams 1
+# HELP topics total count of topics.
+# TYPE topics gauge
+topics 1
+# HELP partitions total count of partitions.
+# TYPE partitions gauge
+partitions 2
+# HELP segments total count of segments.
+# TYPE segments gauge
+segments 2
+# HELP messages total count of messages.
+# TYPE messages gauge
+messages 5
+# HELP users total count of users.
+# TYPE users gauge
+users 3
+# HELP clients total count of clients.
+# TYPE clients gauge
+clients 0
+# HELP http_partition_primary_probes partition primary lookups on the owning shard for HTTP partition requests.
+# TYPE http_partition_primary_probes counter
+http_partition_primary_probes_total 0
+# HELP http_partition_relays attempts to relay an HTTP partition request to the partition primary on another node.
+# TYPE http_partition_relays counter
+http_partition_relays_total 0
+# HELP http_metadata_floor_reads requests for the metadata primary's commit floor by linearizable HTTP partition reads.
+# TYPE http_metadata_floor_reads counter
+http_metadata_floor_reads_total 0
+# HELP http_session_registers VSR Register submits that open an HTTP session, a metadata commit each.
+# TYPE http_session_registers counter
+http_session_registers_total 1
+# HELP stats_rollup_underflows total count of aggregate stats decrements clamped at zero
+# TYPE stats_rollup_underflows counter
+stats_rollup_underflows_total 0
+# HELP topic_size_bytes size of the topic's stored messages in bytes
+# TYPE topic_size_bytes gauge
+topic_size_bytes{stream="shop",topic="orders"} 521
+# HELP topic_messages count of the topic's stored messages
+# TYPE topic_messages gauge
+topic_messages{stream="shop",topic="orders"} 5
+# HELP topic_max_size_bytes configured size cap of the topic in bytes, absent when unlimited; retention may keep more
+# TYPE topic_max_size_bytes gauge
+topic_max_size_bytes{stream="shop",topic="orders"} 10737418240
+# HELP partition_wal_disk_bytes active partition WAL bytes.
+# TYPE partition_wal_disk_bytes gauge
+partition_wal_disk_bytes{shard="0"} 0
+# HELP partition_wal_retained_bytes retained partition prepare bytes charged to the WAL budget.
+# TYPE partition_wal_retained_bytes gauge
+partition_wal_retained_bytes{shard="0"} 0
+# HELP partition_wal_queued_bytes queued partition WAL bytes.
+# TYPE partition_wal_queued_bytes gauge
+partition_wal_queued_bytes{shard="0"} 0
+# HELP partition_wal_in_flight_bytes partition WAL bytes being written.
+# TYPE partition_wal_in_flight_bytes gauge
+partition_wal_in_flight_bytes{shard="0"} 0
+# HELP partition_wal_checkpoints_pending partition checkpoints awaiting storage completion.
+# TYPE partition_wal_checkpoints_pending gauge
+partition_wal_checkpoints_pending{shard="0"} 0
+# HELP partition_wal_batches completed partition WAL durability batches.
+# TYPE partition_wal_batches counter
+partition_wal_batches_total{shard="0"} 0
+# HELP partition_wal_prepares prepares covered by completed partition WAL batches.
+# TYPE partition_wal_prepares counter
+partition_wal_prepares_total{shard="0"} 0
+# HELP partition_wal_group_commit_waits durable groups that took the optional pre-barrier wait.
+# TYPE partition_wal_group_commit_waits counter
+partition_wal_group_commit_waits_total{shard="0"} 0
+# HELP partition_repair_ring_entries committed entries this shard's partitions retain for peer repair.
+# TYPE partition_repair_ring_entries gauge
+partition_repair_ring_entries{shard="0"} 0
+# HELP partition_repair_ring_bytes payload bytes this shard's partitions retain for peer repair, excluding allocation overhead.
+# TYPE partition_repair_ring_bytes gauge
+partition_repair_ring_bytes{shard="0"} 0
+# HELP partition_wal_checkpoints completed partition WAL checkpoints.
+# TYPE partition_wal_checkpoints counter
+partition_wal_checkpoints_total{shard="0"} 0
+# HELP partition_wal_errors partition WAL writer failures.
+# TYPE partition_wal_errors counter
+partition_wal_errors_total{shard="0"} 0
+# HELP deferred_poll_pending pending deferred polls.
+# TYPE deferred_poll_pending gauge
+deferred_poll_pending{shard="0"} 0
+# HELP deferred_poll_inflight_bytes reserved bytes for running or queued deferred reads.
+# TYPE deferred_poll_inflight_bytes gauge
+deferred_poll_inflight_bytes{shard="0"} 0
+# HELP deferred_poll_rejected deferred polls rejected before admission.
+# TYPE deferred_poll_rejected counter
+deferred_poll_rejected_total{shard="0"} 0
+# HELP deferred_poll_failed admitted deferred polls rejected by a read error, fence, full completion lane or request deadline.
+# TYPE deferred_poll_failed counter
+deferred_poll_failed_total{shard="0"} 0
+# HELP deferred_poll_cancelled deferred polls cancelled by their caller.
+# TYPE deferred_poll_cancelled counter
+deferred_poll_cancelled_total{shard="0"} 0
+# HELP deferred_poll_expired deferred polls completed at their deadline.
+# TYPE deferred_poll_expired counter
+deferred_poll_expired_total{shard="0"} 0
+# HELP deferred_poll_filled deferred polls answered before their wait deadline.
+# TYPE deferred_poll_filled counter
+deferred_poll_filled_total{shard="0"} 0
+# HELP deferred_poll_late deferred read completions discarded after expiry or cancellation.
+# TYPE deferred_poll_late counter
+deferred_poll_late_total{shard="0"} 0
+# HELP deferred_poll_readiness_pushes partition states pushed to the shards that watch them for readiness waits.
+# TYPE deferred_poll_readiness_pushes counter
+deferred_poll_readiness_pushes_total{shard="0"} 0
+# HELP deferred_poll_readiness_watches partitions of this shard that other shards watch for readiness waits.
+# TYPE deferred_poll_readiness_watches gauge
+deferred_poll_readiness_watches{shard="0"} 0
+# HELP partition_io_capacity configured partition file-job slots per shard.
+# TYPE partition_io_capacity gauge
+partition_io_capacity{shard="0"} 16
+# HELP partition_io_bytes_max configured allocation ceiling for partition file jobs per shard.
+# TYPE partition_io_bytes_max gauge
+partition_io_bytes_max{shard="0"} 4294990728
+# HELP partition_io_active_jobs partition file jobs whose physical work has not completed.
+# TYPE partition_io_active_jobs gauge
+partition_io_active_jobs{shard="0"} 0
+# HELP partition_io_queued_results completed partition file jobs awaiting acceptance by their owner.
+# TYPE partition_io_queued_results gauge
+partition_io_queued_results{shard="0"} 0
+# HELP partition_io_charged_bytes bytes reserved for partition file jobs and retained continuations.
+# TYPE partition_io_charged_bytes gauge
+partition_io_charged_bytes{shard="0"} 0
+# HELP partition_io_wait_depth partition continuations ready to run or waiting for file-job capacity.
+# TYPE partition_io_wait_depth gauge
+partition_io_wait_depth{shard="0"} 0
+# HELP partition_io_quarantined_jobs interrupted partition file jobs retaining their reservation and resource fence.
+# TYPE partition_io_quarantined_jobs gauge
+partition_io_quarantined_jobs{shard="0"} 0
+# HELP partition_io_fenced partition file jobs fenced after interruption or timeout.
+# TYPE partition_io_fenced counter
+partition_io_fenced_total{shard="0"} 0
+# HELP partition_io_timeouts partition file jobs that exceeded their completion deadline.
+# TYPE partition_io_timeouts counter
+partition_io_timeouts_total{shard="0"} 0
+# HELP partitions_materialised partitions materialised by the reconciliation loop.
+# TYPE partitions_materialised counter
+partitions_materialised_total{shard="0"} 0
+# HELP partitions_removed partitions dropped after their namespace left the committed metadata.
+# TYPE partitions_removed counter
+partitions_removed_total{shard="0"} 0
+# HELP partitions_reconcile_failures partition build or delete attempts the reconciler will retry.
+# TYPE partitions_reconcile_failures counter
+partitions_reconcile_failures_total{shard="0"} 0
+# HELP partitions_duplicate_builds_discarded duplicate partition builds discarded by the pump; non-zero is a caught anomaly.
+# TYPE partitions_duplicate_builds_discarded counter
+partitions_duplicate_builds_discarded_total{shard="0"} 0
+# HELP partition_transfer_refusals partition state transfers refused by the serving peer.
+# TYPE partition_transfer_refusals counter
+partition_transfer_refusals_total{shard="0"} 0
+# HELP partition_applied_divergences adopted views that contradicted an applied partition op; non-zero means committed history diverged.
+# TYPE partition_applied_divergences counter
+partition_applied_divergences_total{shard="0"} 0
+# HELP partitions_untrusted_log partitions electing on a log that may lack acknowledged ops; a view starts only once a trusted quorum or every replica reports.
+# TYPE partitions_untrusted_log gauge
+partitions_untrusted_log{shard="0"} 0
+# HELP partitions_under_replicated partitions this shard leads with a member it cannot reach or that has trailed the commit point for longer than the lag window.
+# TYPE partitions_under_replicated gauge
+partitions_under_replicated{shard="0"} 0
+# HELP partitions_below_write_quorum partitions this shard leads with too few members in sync to commit a write; on the metadata primary's first shard also partitions with too few members up whose primary is down.
+# TYPE partitions_below_write_quorum gauge
+partitions_below_write_quorum{shard="0"} 0
+# HELP partitions_owing_retirement partitions on this shard refusing sessions until they retire sessions that finalized while the partition lacked a quorum of its members.
+# TYPE partitions_owing_retirement gauge
+partitions_owing_retirement{shard="0"} 0
+# HELP retirement_debts_paid retirement debts this node paid as a partition primary.
+# TYPE retirement_debts_paid counter
+retirement_debts_paid_total{shard="0"} 0
+# HELP partition_frames_rejected_stale parked frames rejected for a dead incarnation; non-zero is a caught anomaly.
+# TYPE partition_frames_rejected_stale counter
+partition_frames_rejected_stale_total{shard="0"} 0
+# HELP partition_frames_rejected_ahead parked frames rejected for an epoch ahead of the materialised one.
+# TYPE partition_frames_rejected_ahead counter
+partition_frames_rejected_ahead_total{shard="0"} 0
+# HELP partition_requests_denied_transient partition requests answered with a retriable transient denial.
+# TYPE partition_requests_denied_transient counter
+partition_requests_denied_transient_total{shard="0"} 0
+# HELP partition_prepare_gap_drops replicated prepares dropped out of order by a backup's gap check.
+# TYPE partition_prepare_gap_drops counter
+partition_prepare_gap_drops_total{shard="0"} 0
+# HELP replica_socket_reads completed socket reads on this shard's plaintext replica links.
+# TYPE replica_socket_reads counter
+replica_socket_reads_total{shard="0"} 0
+# HELP replica_inbound_frames frames decoded off this shard's plaintext replica links.
+# TYPE replica_inbound_frames counter
+replica_inbound_frames_total{shard="0"} 0
+# HELP replica_outbound_drops replica frames dropped because a peer send queue was full.
+# TYPE replica_outbound_drops counter
+replica_outbound_drops_total{shard="0"} 0
+# HELP replication_live_refusals live prepares that a backup's replication window, replay cursor or busy state refused.
+# TYPE replication_live_refusals counter
+replication_live_refusals_total{shard="0"} 0
+# HELP replication_replayed_prepares prepares resent to a backup by ordered replay.
+# TYPE replication_replayed_prepares counter
+replication_replayed_prepares_total{shard="0"} 0
+# HELP replica_bundle_teardowns replica bundles torn down because a link closed or the bundle stayed incomplete.
+# TYPE replica_bundle_teardowns counter
+replica_bundle_teardowns_total{shard="0"} 0
+# HELP replica_preamble_refusals inbound replica connections closed for a missing or refused placement preamble.
+# TYPE replica_preamble_refusals counter
+replica_preamble_refusals_total{shard="0"} 0
+# HELP replica_handshake_failures delegated replica link handshakes that failed or ran out of handshake_grace.
+# TYPE replica_handshake_failures counter
+replica_handshake_failures_total{shard="0"} 0
+# HELP replica_bundles_up peers whose replica links are all installed, so frames flow to them.
+# TYPE replica_bundles_up gauge
+replica_bundles_up{shard="0"} 0
+# HELP metadata_prepare_gap_drops replicated metadata prepares dropped out of order by a backup's gap check.
+# TYPE metadata_prepare_gap_drops counter
+metadata_prepare_gap_drops_total{shard="0"} 0
+# HELP partition_applied_log_contradictions views whose partition log this replica refused for naming another prepare at an op it applied; non-zero is a safety violation.
+# TYPE partition_applied_log_contradictions counter
+partition_applied_log_contradictions_total{shard="0"} 0
+# HELP metadata_applied_log_contradictions views whose metadata log this replica refused for naming another prepare at an op it applied; non-zero is a safety violation.
+# TYPE metadata_applied_log_contradictions counter
+metadata_applied_log_contradictions_total{shard="0"} 0
+# HELP metadata_read_frontier_refusals metadata reads refused because this node never applied the caller's committed op.
+# TYPE metadata_read_frontier_refusals counter
+metadata_read_frontier_refusals_total{shard="0"} 0
+# HELP client_requests_denied_queue_full client requests denied retryable because that client's request queue was full.
+# TYPE client_requests_denied_queue_full counter
+client_requests_denied_queue_full_total{shard="0"} 0
+# HELP partition_consumer_offsets_denied consumer offset creations denied at the per-partition admission limit (best effort: explicit client denials and poll-side reservation refusals).
+# TYPE partition_consumer_offsets_denied counter
+partition_consumer_offsets_denied_total{shard="0",kind="external_group"} 0
+partition_consumer_offsets_denied_total{shard="0",kind="consumer"} 0
+partition_consumer_offsets_denied_total{shard="0",kind="consumer_group"} 0
+# HELP partition_consumer_offsets_stranded consumer offset keys whose file could not be loaded or unlinked, still counted against the limit.
+# TYPE partition_consumer_offsets_stranded gauge
+partition_consumer_offsets_stranded{shard="0",kind="consumer"} 0
+partition_consumer_offsets_stranded{shard="0",kind="consumer_group"} 0
+partition_consumer_offsets_stranded{shard="0",kind="external_group"} 0
+# HELP client_requests client requests by command.
+# TYPE client_requests counter
+client_requests_total{shard="0",command="stream.list"} 1
+client_requests_total{shard="0",command="user.login_register"} 2
+client_requests_total{shard="0",command="cluster.metadata"} 2
+client_requests_total{shard="0",command="user.logout"} 2
+client_requests_total{shard="0",command="personal_access_token.create"} 1
+# HELP fetches answered fetch requests.
+# TYPE fetches counter
+fetches_total{shard="0"} 0
+# HELP fetch_sections partition sections of fetch replies.
+# TYPE fetch_sections counter
+fetch_sections_total{shard="0"} 0
+# HELP fetch_bytes record bytes of fetch replies.
+# TYPE fetch_bytes counter
+fetch_bytes_total{shard="0"} 0
+# HELP fetch_empty fetch replies without records.
+# TYPE fetch_empty counter
+fetch_empty_total{shard="0"} 0
+# HELP fetch_budget_waits ready fetch targets left for a later fetch by the byte budget or the read cap.
+# TYPE fetch_budget_waits counter
+fetch_budget_waits_total{shard="0"} 0
+# HELP fetch_quota_refusals fetch reads refused by the deferred poll quota of their owner.
+# TYPE fetch_quota_refusals counter
+fetch_quota_refusals_total{shard="0"} 0
+# HELP fetch_fire_to_reply_seconds time from the end of the readiness wait of a fetch to its reply.
+# TYPE fetch_fire_to_reply_seconds histogram
+fetch_fire_to_reply_seconds_sum{shard="0"} 0.0
+fetch_fire_to_reply_seconds_count{shard="0"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.00001"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.00002"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.00004"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.00008"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.00016"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.00032"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.00064"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.00128"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.00256"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.00512"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.01024"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.02048"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.04096"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.08192"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.16384"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.32768"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="0.65536"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="1.31072"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="2.62144"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="5.24288"} 0
+fetch_fire_to_reply_seconds_bucket{shard="0",le="+Inf"} 0
+# HELP readiness_push_to_fire_seconds time from applying the pushed partition state that made a parked readiness wait ready to the end of that wait.
+# TYPE readiness_push_to_fire_seconds histogram
+readiness_push_to_fire_seconds_sum{shard="0"} 0.0
+readiness_push_to_fire_seconds_count{shard="0"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.00001"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.00002"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.00004"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.00008"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.00016"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.00032"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.00064"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.00128"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.00256"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.00512"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.01024"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.02048"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.04096"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.08192"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.16384"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.32768"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="0.65536"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="1.31072"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="2.62144"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="5.24288"} 0
+readiness_push_to_fire_seconds_bucket{shard="0",le="+Inf"} 0
+# HELP partition_wal_disk_bytes active partition WAL bytes.
+# TYPE partition_wal_disk_bytes gauge
+partition_wal_disk_bytes{shard="1"} 4096
+# HELP partition_wal_retained_bytes retained partition prepare bytes charged to the WAL budget.
+# TYPE partition_wal_retained_bytes gauge
+partition_wal_retained_bytes{shard="1"} 4096
+# HELP partition_wal_queued_bytes queued partition WAL bytes.
+# TYPE partition_wal_queued_bytes gauge
+partition_wal_queued_bytes{shard="1"} 0
+# HELP partition_wal_in_flight_bytes partition WAL bytes being written.
+# TYPE partition_wal_in_flight_bytes gauge
+partition_wal_in_flight_bytes{shard="1"} 0
+# HELP partition_wal_checkpoints_pending partition checkpoints awaiting storage completion.
+# TYPE partition_wal_checkpoints_pending gauge
+partition_wal_checkpoints_pending{shard="1"} 0
+# HELP partition_wal_batches completed partition WAL durability batches.
+# TYPE partition_wal_batches counter
+partition_wal_batches_total{shard="1"} 0
+# HELP partition_wal_prepares prepares covered by completed partition WAL batches.
+# TYPE partition_wal_prepares counter
+partition_wal_prepares_total{shard="1"} 0
+# HELP partition_wal_group_commit_waits durable groups that took the optional pre-barrier wait.
+# TYPE partition_wal_group_commit_waits counter
+partition_wal_group_commit_waits_total{shard="1"} 0
+# HELP partition_repair_ring_entries committed entries this shard's partitions retain for peer repair.
+# TYPE partition_repair_ring_entries gauge
+partition_repair_ring_entries{shard="1"} 0
+# HELP partition_repair_ring_bytes payload bytes this shard's partitions retain for peer repair, excluding allocation overhead.
+# TYPE partition_repair_ring_bytes gauge
+partition_repair_ring_bytes{shard="1"} 0
+# HELP partition_wal_checkpoints completed partition WAL checkpoints.
+# TYPE partition_wal_checkpoints counter
+partition_wal_checkpoints_total{shard="1"} 0
+# HELP partition_wal_errors partition WAL writer failures.
+# TYPE partition_wal_errors counter
+partition_wal_errors_total{shard="1"} 0
+# HELP deferred_poll_pending pending deferred polls.
+# TYPE deferred_poll_pending gauge
+deferred_poll_pending{shard="1"} 0
+# HELP deferred_poll_inflight_bytes reserved bytes for running or queued deferred reads.
+# TYPE deferred_poll_inflight_bytes gauge
+deferred_poll_inflight_bytes{shard="1"} 0
+# HELP deferred_poll_rejected deferred polls rejected before admission.
+# TYPE deferred_poll_rejected counter
+deferred_poll_rejected_total{shard="1"} 0
+# HELP deferred_poll_failed admitted deferred polls rejected by a read error, fence, full completion lane or request deadline.
+# TYPE deferred_poll_failed counter
+deferred_poll_failed_total{shard="1"} 0
+# HELP deferred_poll_cancelled deferred polls cancelled by their caller.
+# TYPE deferred_poll_cancelled counter
+deferred_poll_cancelled_total{shard="1"} 0
+# HELP deferred_poll_expired deferred polls completed at their deadline.
+# TYPE deferred_poll_expired counter
+deferred_poll_expired_total{shard="1"} 0
+# HELP deferred_poll_filled deferred polls answered before their wait deadline.
+# TYPE deferred_poll_filled counter
+deferred_poll_filled_total{shard="1"} 0
+# HELP deferred_poll_late deferred read completions discarded after expiry or cancellation.
+# TYPE deferred_poll_late counter
+deferred_poll_late_total{shard="1"} 0
+# HELP deferred_poll_readiness_pushes partition states pushed to the shards that watch them for readiness waits.
+# TYPE deferred_poll_readiness_pushes counter
+deferred_poll_readiness_pushes_total{shard="1"} 0
+# HELP deferred_poll_readiness_watches partitions of this shard that other shards watch for readiness waits.
+# TYPE deferred_poll_readiness_watches gauge
+deferred_poll_readiness_watches{shard="1"} 0
+# HELP partition_io_capacity configured partition file-job slots per shard.
+# TYPE partition_io_capacity gauge
+partition_io_capacity{shard="1"} 16
+# HELP partition_io_bytes_max configured allocation ceiling for partition file jobs per shard.
+# TYPE partition_io_bytes_max gauge
+partition_io_bytes_max{shard="1"} 4294990728
+# HELP partition_io_active_jobs partition file jobs whose physical work has not completed.
+# TYPE partition_io_active_jobs gauge
+partition_io_active_jobs{shard="1"} 0
+# HELP partition_io_queued_results completed partition file jobs awaiting acceptance by their owner.
+# TYPE partition_io_queued_results gauge
+partition_io_queued_results{shard="1"} 0
+# HELP partition_io_charged_bytes bytes reserved for partition file jobs and retained continuations.
+# TYPE partition_io_charged_bytes gauge
+partition_io_charged_bytes{shard="1"} 0
+# HELP partition_io_wait_depth partition continuations ready to run or waiting for file-job capacity.
+# TYPE partition_io_wait_depth gauge
+partition_io_wait_depth{shard="1"} 0
+# HELP partition_io_quarantined_jobs interrupted partition file jobs retaining their reservation and resource fence.
+# TYPE partition_io_quarantined_jobs gauge
+partition_io_quarantined_jobs{shard="1"} 0
+# HELP partition_io_fenced partition file jobs fenced after interruption or timeout.
+# TYPE partition_io_fenced counter
+partition_io_fenced_total{shard="1"} 0
+# HELP partition_io_timeouts partition file jobs that exceeded their completion deadline.
+# TYPE partition_io_timeouts counter
+partition_io_timeouts_total{shard="1"} 0
+# HELP partitions_materialised partitions materialised by the reconciliation loop.
+# TYPE partitions_materialised counter
+partitions_materialised_total{shard="1"} 2
+# HELP partitions_removed partitions dropped after their namespace left the committed metadata.
+# TYPE partitions_removed counter
+partitions_removed_total{shard="1"} 0
+# HELP partitions_reconcile_failures partition build or delete attempts the reconciler will retry.
+# TYPE partitions_reconcile_failures counter
+partitions_reconcile_failures_total{shard="1"} 0
+# HELP partitions_duplicate_builds_discarded duplicate partition builds discarded by the pump; non-zero is a caught anomaly.
+# TYPE partitions_duplicate_builds_discarded counter
+partitions_duplicate_builds_discarded_total{shard="1"} 0
+# HELP partition_transfer_refusals partition state transfers refused by the serving peer.
+# TYPE partition_transfer_refusals counter
+partition_transfer_refusals_total{shard="1"} 0
+# HELP partition_applied_divergences adopted views that contradicted an applied partition op; non-zero means committed history diverged.
+# TYPE partition_applied_divergences counter
+partition_applied_divergences_total{shard="1"} 0
+# HELP partitions_untrusted_log partitions electing on a log that may lack acknowledged ops; a view starts only once a trusted quorum or every replica reports.
+# TYPE partitions_untrusted_log gauge
+partitions_untrusted_log{shard="1"} 0
+# HELP partitions_under_replicated partitions this shard leads with a member it cannot reach or that has trailed the commit point for longer than the lag window.
+# TYPE partitions_under_replicated gauge
+partitions_under_replicated{shard="1"} 0
+# HELP partitions_below_write_quorum partitions this shard leads with too few members in sync to commit a write; on the metadata primary's first shard also partitions with too few members up whose primary is down.
+# TYPE partitions_below_write_quorum gauge
+partitions_below_write_quorum{shard="1"} 0
+# HELP partitions_owing_retirement partitions on this shard refusing sessions until they retire sessions that finalized while the partition lacked a quorum of its members.
+# TYPE partitions_owing_retirement gauge
+partitions_owing_retirement{shard="1"} 0
+# HELP retirement_debts_paid retirement debts this node paid as a partition primary.
+# TYPE retirement_debts_paid counter
+retirement_debts_paid_total{shard="1"} 0
+# HELP partition_frames_rejected_stale parked frames rejected for a dead incarnation; non-zero is a caught anomaly.
+# TYPE partition_frames_rejected_stale counter
+partition_frames_rejected_stale_total{shard="1"} 0
+# HELP partition_frames_rejected_ahead parked frames rejected for an epoch ahead of the materialised one.
+# TYPE partition_frames_rejected_ahead counter
+partition_frames_rejected_ahead_total{shard="1"} 0
+# HELP partition_requests_denied_transient partition requests answered with a retriable transient denial.
+# TYPE partition_requests_denied_transient counter
+partition_requests_denied_transient_total{shard="1"} 0
+# HELP partition_prepare_gap_drops replicated prepares dropped out of order by a backup's gap check.
+# TYPE partition_prepare_gap_drops counter
+partition_prepare_gap_drops_total{shard="1"} 0
+# HELP replica_socket_reads completed socket reads on this shard's plaintext replica links.
+# TYPE replica_socket_reads counter
+replica_socket_reads_total{shard="1"} 0
+# HELP replica_inbound_frames frames decoded off this shard's plaintext replica links.
+# TYPE replica_inbound_frames counter
+replica_inbound_frames_total{shard="1"} 0
+# HELP replica_outbound_drops replica frames dropped because a peer send queue was full.
+# TYPE replica_outbound_drops counter
+replica_outbound_drops_total{shard="1"} 0
+# HELP replication_live_refusals live prepares that a backup's replication window, replay cursor or busy state refused.
+# TYPE replication_live_refusals counter
+replication_live_refusals_total{shard="1"} 0
+# HELP replication_replayed_prepares prepares resent to a backup by ordered replay.
+# TYPE replication_replayed_prepares counter
+replication_replayed_prepares_total{shard="1"} 0
+# HELP replica_bundle_teardowns replica bundles torn down because a link closed or the bundle stayed incomplete.
+# TYPE replica_bundle_teardowns counter
+replica_bundle_teardowns_total{shard="1"} 0
+# HELP replica_preamble_refusals inbound replica connections closed for a missing or refused placement preamble.
+# TYPE replica_preamble_refusals counter
+replica_preamble_refusals_total{shard="1"} 0
+# HELP replica_handshake_failures delegated replica link handshakes that failed or ran out of handshake_grace.
+# TYPE replica_handshake_failures counter
+replica_handshake_failures_total{shard="1"} 0
+# HELP replica_bundles_up peers whose replica links are all installed, so frames flow to them.
+# TYPE replica_bundles_up gauge
+replica_bundles_up{shard="1"} 0
+# HELP metadata_prepare_gap_drops replicated metadata prepares dropped out of order by a backup's gap check.
+# TYPE metadata_prepare_gap_drops counter
+metadata_prepare_gap_drops_total{shard="1"} 0
+# HELP partition_applied_log_contradictions views whose partition log this replica refused for naming another prepare at an op it applied; non-zero is a safety violation.
+# TYPE partition_applied_log_contradictions counter
+partition_applied_log_contradictions_total{shard="1"} 0
+# HELP metadata_applied_log_contradictions views whose metadata log this replica refused for naming another prepare at an op it applied; non-zero is a safety violation.
+# TYPE metadata_applied_log_contradictions counter
+metadata_applied_log_contradictions_total{shard="1"} 0
+# HELP metadata_read_frontier_refusals metadata reads refused because this node never applied the caller's committed op.
+# TYPE metadata_read_frontier_refusals counter
+metadata_read_frontier_refusals_total{shard="1"} 0
+# HELP client_requests_denied_queue_full client requests denied retryable because that client's request queue was full.
+# TYPE client_requests_denied_queue_full counter
+client_requests_denied_queue_full_total{shard="1"} 0
+# HELP partition_consumer_offsets_denied consumer offset creations denied at the per-partition admission limit (best effort: explicit client denials and poll-side reservation refusals).
+# TYPE partition_consumer_offsets_denied counter
+partition_consumer_offsets_denied_total{shard="1",kind="consumer"} 0
+partition_consumer_offsets_denied_total{shard="1",kind="external_group"} 0
+partition_consumer_offsets_denied_total{shard="1",kind="consumer_group"} 0
+# HELP partition_consumer_offsets_stranded consumer offset keys whose file could not be loaded or unlinked, still counted against the limit.
+# TYPE partition_consumer_offsets_stranded gauge
+partition_consumer_offsets_stranded{shard="1",kind="external_group"} 0
+partition_consumer_offsets_stranded{shard="1",kind="consumer"} 0
+partition_consumer_offsets_stranded{shard="1",kind="consumer_group"} 0
+# HELP client_requests client requests by command.
+# TYPE client_requests counter
+client_requests_total{shard="1",command="user.logout"} 1
+client_requests_total{shard="1",command="cluster.metadata"} 1
+client_requests_total{shard="1",command="user.create"} 1
+client_requests_total{shard="1",command="user.login_register"} 1
+# HELP fetches answered fetch requests.
+# TYPE fetches counter
+fetches_total{shard="1"} 0
+# HELP fetch_sections partition sections of fetch replies.
+# TYPE fetch_sections counter
+fetch_sections_total{shard="1"} 0
+# HELP fetch_bytes record bytes of fetch replies.
+# TYPE fetch_bytes counter
+fetch_bytes_total{shard="1"} 0
+# HELP fetch_empty fetch replies without records.
+# TYPE fetch_empty counter
+fetch_empty_total{shard="1"} 0
+# HELP fetch_budget_waits ready fetch targets left for a later fetch by the byte budget or the read cap.
+# TYPE fetch_budget_waits counter
+fetch_budget_waits_total{shard="1"} 0
+# HELP fetch_quota_refusals fetch reads refused by the deferred poll quota of their owner.
+# TYPE fetch_quota_refusals counter
+fetch_quota_refusals_total{shard="1"} 0
+# HELP fetch_fire_to_reply_seconds time from the end of the readiness wait of a fetch to its reply.
+# TYPE fetch_fire_to_reply_seconds histogram
+fetch_fire_to_reply_seconds_sum{shard="1"} 0.0
+fetch_fire_to_reply_seconds_count{shard="1"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.00001"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.00002"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.00004"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.00008"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.00016"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.00032"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.00064"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.00128"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.00256"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.00512"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.01024"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.02048"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.04096"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.08192"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.16384"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.32768"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="0.65536"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="1.31072"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="2.62144"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="5.24288"} 0
+fetch_fire_to_reply_seconds_bucket{shard="1",le="+Inf"} 0
+# HELP readiness_push_to_fire_seconds time from applying the pushed partition state that made a parked readiness wait ready to the end of that wait.
+# TYPE readiness_push_to_fire_seconds histogram
+readiness_push_to_fire_seconds_sum{shard="1"} 0.0
+readiness_push_to_fire_seconds_count{shard="1"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.00001"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.00002"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.00004"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.00008"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.00016"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.00032"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.00064"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.00128"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.00256"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.00512"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.01024"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.02048"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.04096"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.08192"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.16384"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.32768"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="0.65536"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="1.31072"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="2.62144"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="5.24288"} 0
+readiness_push_to_fire_seconds_bucket{shard="1",le="+Inf"} 0
+# HELP frame_drops frames shed instead of delivered, by frame class and refusal reason.
+# TYPE frame_drops counter
+frame_drops_total{shard="0",variant="consensus",reason="full"} 1
+# HELP partition_frames_incarnation_mismatch partition control frames dropped for addressing another incarnation of their namespace, by frame command.
+# TYPE partition_frames_incarnation_mismatch counter
+partition_frames_incarnation_mismatch_total{shard="0",command="Commit"} 1
+# EOF
