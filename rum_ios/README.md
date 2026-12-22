@@ -20,11 +20,13 @@ Monitor the end-to-end health of your iOS application by:
 - Debugging crashes faster by unifying client-side and server-side metrics, traces, and logs
 - Unifying full-stack monitoring in a single platform for frontend and backend teams
 
+The iOS SDK supports the Apple ecosystem, including iOS, iPadOS, macOS, tvOS, watchOS, and visionOS.
+
 ## Setup
 
 ### Collect RUM events 
 
-To start collecting Real User Monitoring events from your application, see [iOS and tvOS Monitoring][2]. 
+To start collecting Real User Monitoring events from your application, see [RUM setup for the Apple ecosystem][2]. 
 
 ### Collect traces 
 
@@ -56,15 +58,15 @@ Need help? Contact [Datadog Support][8].
 
 Additional helpful documentation, links, and articles: 
 
-- [iOS and tvOS Monitoring][9]
+- [RUM setup for the Apple ecosystem][9]
 
 
 [1]: /integrations/rum-ios 
-[2]: https://docs.datadoghq.com/real_user_monitoring/ios/?tabs=swift#setup
+[2]: https://docs.datadoghq.com/real_user_monitoring/setup/install/?platform=ios
 [3]: https://docs.datadoghq.com/tracing/trace_collection/dd_libraries/ios/?tab=cocoapods
 [4]: https://docs.datadoghq.com/real_user_monitoring/connect_rum_and_traces/?tab=iosrum#setup-rum
 [5]: https://docs.datadoghq.com/logs/log_collection/ios/ 
 [6]: https://docs.datadoghq.com/real_user_monitoring/generate_metrics 
-[7]: https://docs.datadoghq.com/real_user_monitoring/ios/data_collected/ 
+[7]: https://docs.datadoghq.com/real_user_monitoring/setup/data_collected/?platform=ios 
 [8]: https://docs.datadoghq.com/help/ 
-[9]: https://docs.datadoghq.com/real_user_monitoring/ios/
+[9]: https://docs.datadoghq.com/real_user_monitoring/setup/install/?platform=ios
