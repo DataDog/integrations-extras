@@ -13,10 +13,10 @@ import subprocess
 import sys
 
 import requests
-from kubernetes import client, config
 from prometheus_client.parser import text_string_to_metric_families
 
 from datadog_checks.base import AgentCheck, ConfigurationError
+from datadog_checks.base.utils.kube_client import KubernetesClient, KubernetesConfigError
 
 from .__about__ import __version__
 
@@ -471,8 +471,6 @@ class UpboundUxpCheck(AgentCheck):
         if self.verbose:
             self.log.debug("check called")
 
-        incluster = True
-
         if self.uxp_hosts:
             for host in self.uxp_hosts:
                 try:
@@ -505,51 +503,27 @@ class UpboundUxpCheck(AgentCheck):
         self.count('datadog_agent_checks', self.check_count, ['agent_integration_version=' + __version__] + self._tags)
         self.check_count = self.check_count + 1
 
-        # Get Pods in upbound-system or another namespace
-        # is overwritten in the upbound_uxp (auth_conf.yaml)
-        # config file
+        incluster = 'KUBERNETES_SERVICE_HOST' in os.environ or 'KUBERNETES_SERVICE_PORT' in os.environ
+        kubeconfig_path = None if incluster else self.home + '/uxp.kubeconfig'
+        config_status, config_message = self.OK, None
         try:
-            if 'KUBERNETES_SERVICE_HOST' not in os.environ and 'KUBERNETES_SERVICE_PORT' not in os.environ:
-                incluster = False
-                config.load_kube_config(self.home + "/uxp.kubeconfig")
-            else:
-                config.load_incluster_config()
-        except Exception as e:
-            # Without the config, we will not be
-            # able to get pods and their metrics
-
+            # Preserve the SDK's lack of a timeout for Pod discovery.
+            with KubernetesClient(kubeconfig_path=kubeconfig_path, timeout=None) as kube:
+                pods = kube.list('pods', namespace=self.namespace)
+        except KubernetesConfigError as e:
+            config_status, config_message = self.CRITICAL, f'Error {e}'
+            raise
+        finally:
+            # This service check reports configuration errors; list failures still fail the check run.
             self.service_check(
-                self.SERVICE_CHECK_CONNECT_NAME,
-                self.CRITICAL,
-                message="Error {0}".format(e),
-                tags=list(self._tags),
-                hostname=None,
+                self.SERVICE_CHECK_CONNECT_NAME, config_status, message=config_message, tags=list(self._tags)
             )
-            raise
-            return
-
-        self.service_check(self.SERVICE_CHECK_CONNECT_NAME, self.OK, message=None, tags=list(self._tags), hostname=None)
-
-        v1 = client.CoreV1Api()
-        pods = []
-
-        try:
-            pods = v1.list_namespaced_pod(self.namespace)
-        except Exception as e:
-            raise
-
-            # There can be an exception if the agent is not
-            # allowed to list the pods. Verify that the
-            # apiserver-cluster-role, and a role binding
-            # for the agent service have been configured.
-
-            self.log.error("\nUnable to list pods. Please check the apiserver cluster role configuration.\n")
-            self.log.exception(e)
-            sys.stdout.flush()
-            return
 
         port_forward_target = 8080
-        for pod in pods.items:
+        for pod in pods:
+            metadata = pod['metadata']
+            pod_name = metadata['name']
+            pod_ip = (pod.get('status') or {}).get('podIP')
             # Get Pod annotations to overwrite config file and
             # default metric set. If no pod annotations are present
             # then the upbound_uxp (auto_conf.yaml) config file
@@ -557,15 +531,15 @@ class UpboundUxpCheck(AgentCheck):
             # selection is included in the config file, then
             # the minimum default is selected automatically.
 
-            self.metrics_set = self._merge_annotations(pod.metadata.annotations, pod.metadata.name)
+            self.metrics_set = self._merge_annotations(metadata.get('annotations'), pod_name)
 
             metrics = ''
             try:
-                if not incluster:
+                if kubeconfig_path is not None:
                     port_forward_target_str = str(port_forward_target)
-                    cmd1 = 'kubectl --kubeconfig ' + self.home + '/uxp.kubeconfig '
+                    cmd1 = 'kubectl --kubeconfig ' + kubeconfig_path + ' '
                     cmd2 = '-n ' + self.namespace + ' port-forward '
-                    cmd3 = 'pods/' + pod.metadata.name + ' '
+                    cmd3 = 'pods/' + pod_name + ' '
                     cmd4 = port_forward_target_str + ':' + self.uxp_port
                     cmd = cmd1 + cmd2 + cmd3 + cmd4
                     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True, text=True)
@@ -576,9 +550,7 @@ class UpboundUxpCheck(AgentCheck):
                     metrics = response.text
                     p.terminate()
                 else:
-                    response = requests.get(
-                        'http://' + pod.status.pod_ip + ':' + self.uxp_port + self.uxp_url, timeout=200
-                    )
+                    response = requests.get('http://' + pod_ip + ':' + self.uxp_port + self.uxp_url, timeout=200)
                     metrics = response.text
             except Exception as e:
                 # We were unable to get metrics for this pod.
@@ -591,11 +563,11 @@ class UpboundUxpCheck(AgentCheck):
                     self.CRITICAL,
                     message="Error {0}".format(e),
                     tags=list(self._tags),
-                    hostname=pod.status.pod_ip,
+                    hostname=pod_ip,
                 )
                 continue
 
-            self.get_metrics(metrics, pod.metadata.name)
+            self.get_metrics(metrics, pod_name)
 
     def get_metrics(self, metrics, target_name):
         metrics_map_keys = list(self.metrics_map.keys())

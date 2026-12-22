@@ -1,8 +1,12 @@
+import json
 import os
 from unittest import mock
 
 import pytest
 
+from datadog_checks.base.stubs.http import FakeHTTPClient, FakeHTTPResponse
+from datadog_checks.base.utils import kube_client
+from datadog_checks.base.utils.http_exceptions import HTTPClientStatusError
 from datadog_checks.upbound_uxp import UpboundUxpCheck
 
 FIXTURE = os.path.join(os.path.dirname(__file__), 'docker', 'fixtures', 'metrics')
@@ -33,6 +37,87 @@ def _fixture():
 
 def _types(aggregator, name):
     return {m.type for m in aggregator.metrics(name)}
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(('in_cluster', 'status'), [(True, 200), (False, 200), (True, 403)])
+def test_pod_discovery(in_cluster, status, dd_run_check, aggregator, monkeypatch, mocker, tmp_path):
+    server = 'https://127.0.0.1:1'
+    monkeypatch.setenv('HOME', str(tmp_path))
+    if in_cluster:
+        monkeypatch.setenv('KUBERNETES_SERVICE_HOST', '127.0.0.1')
+        monkeypatch.setenv('KUBERNETES_SERVICE_PORT', '1')
+        monkeypatch.setattr(kube_client, 'SERVICE_ACCOUNT_DIR', tmp_path)
+        (tmp_path / 'ca.crt').write_text('test-ca')
+        (tmp_path / 'token').write_text('service-account-token')
+        token = 'service-account-token'
+    else:
+        monkeypatch.delenv('KUBERNETES_SERVICE_HOST', raising=False)
+        monkeypatch.delenv('KUBERNETES_SERVICE_PORT', raising=False)
+        token = 'kubeconfig-token'
+        (tmp_path / 'uxp.kubeconfig').write_text(
+            json.dumps(
+                {
+                    'current-context': 'local',
+                    'contexts': [{'name': 'local', 'context': {'cluster': 'local', 'user': 'reader'}}],
+                    'clusters': [{'name': 'local', 'cluster': {'server': server}}],
+                    'users': [{'name': 'reader', 'user': {'token': token}}],
+                }
+            )
+        )
+
+    url = f'{server}/api/v1/namespaces/custom-system/pods'
+    pod = {
+        'metadata': {
+            'name': 'provider-test',
+            'annotations': {
+                'ad.datadoghq.com/uxp.provider-test.instances': '[{"metrics":[{"test_metric":"pod_metric"}]}]'
+            },
+        },
+        'status': {'podIP': '192.0.2.10'},
+    }
+    fake_http = FakeHTTPClient()
+    mocker.patch.object(kube_client, 'create_http_client', return_value=fake_http)
+    fake_http.register_response('GET', url, FakeHTTPResponse(status_code=status, json_result={'items': [pod]}))
+    scrape = mocker.patch(
+        'datadog_checks.upbound_uxp.check.requests.get',
+        return_value=mock.Mock(text='# TYPE test_metric gauge\ntest_metric 5\n'),
+    )
+    port_forward = mocker.patch('datadog_checks.upbound_uxp.check.subprocess.Popen')
+    port_forward.return_value.stdout.readline.return_value = 'Forwarding'
+    instance = {
+        **_instance(),
+        'uxp_hosts': [],
+        'namespace': 'custom-system',
+        'metrics_default': 'none',
+        'metrics_ignore_pod_annotations': False,
+    }
+    check = UpboundUxpCheck('upbound_uxp', {}, [instance])
+
+    if status == 403:
+        with pytest.raises(HTTPClientStatusError, match='HTTP 403'):
+            check.check(instance)
+        scrape.assert_not_called()
+        port_forward.assert_not_called()
+    else:
+        dd_run_check(check)
+        if in_cluster:
+            scrape.assert_called_once_with('http://192.0.2.10:8080/metrics', timeout=200)
+            port_forward.assert_not_called()
+        else:
+            scrape.assert_called_once_with('http://localhost:8080/metrics', timeout=200)
+            port_forward.assert_called_once()
+            expected_target = (
+                f'--kubeconfig {tmp_path}/uxp.kubeconfig -n custom-system port-forward pods/provider-test '
+            )
+            assert expected_target in port_forward.call_args.args[0]
+        aggregator.assert_metric('uxp.pod_metric', value=5, tags=[*INSTANCE_TAGS, 'pod:provider-test'])
+
+    (request,) = fake_http.requests
+    assert request.url == url
+    assert request.options['headers']['Authorization'] == f'Bearer {token}'
+    assert request.options['timeout'] is None
+    aggregator.assert_service_check('uxp.can_connect', UpboundUxpCheck.OK, tags=INSTANCE_TAGS)
 
 
 @pytest.mark.unit
