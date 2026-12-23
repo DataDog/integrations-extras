@@ -6,7 +6,6 @@ import pytest
 
 from datadog_checks.base.stubs.http import FakeHTTPClient, FakeHTTPResponse
 from datadog_checks.base.utils import kube_client
-from datadog_checks.base.utils.http_exceptions import HTTPClientStatusError
 from datadog_checks.upbound_uxp import UpboundUxpCheck
 
 FIXTURE = os.path.join(os.path.dirname(__file__), 'docker', 'fixtures', 'metrics')
@@ -95,8 +94,8 @@ def test_pod_discovery(in_cluster, status, dd_run_check, aggregator, monkeypatch
     check = UpboundUxpCheck('upbound_uxp', {}, [instance])
 
     if status == 403:
-        with pytest.raises(HTTPClientStatusError, match='HTTP 403'):
-            check.check(instance)
+        with pytest.raises(Exception, match='HTTP 403'):
+            dd_run_check(check, extract_message=True)
         scrape.assert_not_called()
         port_forward.assert_not_called()
     else:
@@ -118,6 +117,28 @@ def test_pod_discovery(in_cluster, status, dd_run_check, aggregator, monkeypatch
     assert request.options['headers']['Authorization'] == f'Bearer {token}'
     assert request.options['timeout'] is None
     aggregator.assert_service_check('uxp.can_connect', UpboundUxpCheck.OK, tags=INSTANCE_TAGS)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ('home_set', 'error'), [(False, 'HOME is not set'), (True, 'Kubernetes kubeconfig does not set current-context')]
+)
+def test_pod_discovery_requires_kubeconfig(home_set, error, dd_run_check, aggregator, monkeypatch, mocker, tmp_path):
+    monkeypatch.delenv('KUBERNETES_SERVICE_HOST', raising=False)
+    monkeypatch.delenv('KUBERNETES_SERVICE_PORT', raising=False)
+    if home_set:
+        monkeypatch.setenv('HOME', str(tmp_path))
+    else:
+        monkeypatch.delenv('HOME', raising=False)
+    http = FakeHTTPClient()
+    mocker.patch.object(kube_client, 'create_http_client', return_value=http)
+    check = UpboundUxpCheck('upbound_uxp', {}, [{**_instance(), 'uxp_hosts': []}])
+
+    with pytest.raises(Exception, match=error):
+        dd_run_check(check, extract_message=True)
+
+    assert not http.requests
+    aggregator.assert_service_check('uxp.can_connect', UpboundUxpCheck.CRITICAL, tags=INSTANCE_TAGS)
 
 
 @pytest.mark.unit

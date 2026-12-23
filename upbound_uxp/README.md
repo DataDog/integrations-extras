@@ -102,6 +102,13 @@ For Agent v7.21+ / v6.21+, follow the instructions below to install the check on
 
 1. Edit the `upbound_uxp.d/conf.yaml` file, in the `conf.d/` folder at the root of your Agent's configuration directory to start collecting your Upbound UXP performance data.
 
+For Pod discovery outside Kubernetes, place `uxp.kubeconfig` in the Agent process's `HOME` directory. If you upgrade
+from a version of this integration that uses the Python Kubernetes SDK to one that uses the shared Kubernetes client,
+HTTPS certificate verification stays enabled by default, but the default CA bundle changes. With no CA configured in
+the kubeconfig, the shared client uses system roots and falls back to `certifi` if no system roots load; the SDK used
+`certifi` directly. To use a specific cluster CA, set `certificate-authority` or `certificate-authority-data` in the
+kubeconfig.
+
 See example configuration parameters below.
 ```
 ## Options defined here are available for Upbound UXP integrated instances.

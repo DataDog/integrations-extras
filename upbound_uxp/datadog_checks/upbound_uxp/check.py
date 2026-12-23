@@ -504,9 +504,13 @@ class UpboundUxpCheck(AgentCheck):
         self.check_count = self.check_count + 1
 
         incluster = 'KUBERNETES_SERVICE_HOST' in os.environ or 'KUBERNETES_SERVICE_PORT' in os.environ
-        kubeconfig_path = None if incluster else self.home + '/uxp.kubeconfig'
+        kubeconfig_path = None
         config_status, config_message = self.OK, None
         try:
+            if not incluster:
+                if not self.home:
+                    raise KubernetesConfigError('HOME is not set; set it to the directory containing uxp.kubeconfig')
+                kubeconfig_path = self.home + '/uxp.kubeconfig'
             # Preserve the SDK's lack of a timeout for Pod discovery.
             with KubernetesClient(kubeconfig_path=kubeconfig_path, timeout=None) as kube:
                 pods = kube.list('pods', namespace=self.namespace)
