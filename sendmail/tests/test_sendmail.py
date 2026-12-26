@@ -1,5 +1,6 @@
 import mock
 import pytest
+
 from datadog_checks.base import ConfigurationError
 from datadog_checks.sendmail import SendmailCheck
 
