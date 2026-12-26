@@ -90,9 +90,7 @@ def test_empty_queue_check(aggregator, command, output):
     tags = ['test:sendmail']
 
     with mock.patch('os.path.exists', return_value=True):
-        with mock.patch(
-            'datadog_checks.sendmail.sendmail.get_subprocess_output', return_value=(output, '', 0)
-        ):
+        with mock.patch('datadog_checks.sendmail.sendmail.get_subprocess_output', return_value=(output, '', 0)):
             check.check({'sendmail_command': command, 'tags': tags})
             aggregator.assert_metric('sendmail.queue.size', value=0, tags=tags + ['queue:total'])
             aggregator.assert_service_check('sendmail.returns.output', SendmailCheck.OK)
