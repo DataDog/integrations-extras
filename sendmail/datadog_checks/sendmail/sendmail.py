@@ -69,9 +69,40 @@ class SendmailCheck(AgentCheck):
 
         mail_queue, err, retcode = get_subprocess_output(command, self.log, False)
         self.log.debug("Error: %s", err)
-        count = mail_queue.splitlines()
-        # Retrieve the last total number of requests
-        queue_count = int(count[-1].split()[-1])
+        queue_count = self._parse_mail_queue_size(mail_queue)
         self.log.info("Number of mails in the queue: %s", queue_count)
 
         return queue_count
+
+    @staticmethod
+    def _parse_mail_queue_size(mail_queue):
+        lines = [line.strip() for line in mail_queue.splitlines() if line.strip()]
+        if not lines:
+            return 0
+
+        total_requests = []
+        for line in lines:
+            if 'total requests' in line.lower():
+                try:
+                    total_requests.append(int(line.rsplit(':', 1)[-1].strip()))
+                except ValueError:
+                    continue
+
+        if total_requests:
+            return sum(total_requests)
+
+        mail_queue_lower = mail_queue.lower()
+        if 'mail queue is empty' in mail_queue_lower:
+            return 0
+
+        if any(' is empty' in line.lower() for line in lines):
+            return 0
+
+        parts = lines[-1].split()
+        if parts:
+            try:
+                return int(parts[-1])
+            except ValueError:
+                pass
+
+        raise ValueError('Unable to parse sendmail queue size from command output')
