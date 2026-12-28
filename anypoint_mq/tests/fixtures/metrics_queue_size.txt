@@ -1,0 +1,16 @@
+# Synthetic companion to metrics.txt.
+#
+# anypoint_mq_queue_size_bytes is emitted only when the Anypoint MQ statistics
+# API returns a queue size; the exporter guards on stats.getQueueSize() != null.
+# Every queue in the organisation captured for metrics.txt was empty, so that
+# capture contains no size_bytes series and the mapping would otherwise go
+# untested. The series below are hand-written to the exporter's exact shape:
+# size_bytes carries queue_name, environment and region, and no org label.
+# HELP anypoint_mq_queue_size_bytes Queue size in bytes
+# TYPE anypoint_mq_queue_size_bytes gauge
+anypoint_mq_queue_size_bytes{environment="Development",queue_name="queue-6",region="us-east-1"} 4096.0
+anypoint_mq_queue_size_bytes{environment="Development",queue_name="queue-8-dlq",region="us-east-1"} 182.0
+# HELP anypoint_mq_queue_messages_in_queue Messages waiting in queue
+# TYPE anypoint_mq_queue_messages_in_queue gauge
+anypoint_mq_queue_messages_in_queue{environment="Development",org="Example Org",queue_name="queue-6",region="us-east-1"} 12.0
+anypoint_mq_queue_messages_in_queue{environment="Development",org="Example Org",queue_name="queue-8-dlq",region="us-east-1"} 1.0
