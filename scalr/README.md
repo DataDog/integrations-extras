@@ -2,7 +2,7 @@
 
 ## Overview
 
-Scalr is a terraform cloud alternative that provides you with the controls, visibility, and flexibility to decentralize your terraform operations in one place.
+Scalr is a drop-in upgrade to Terraform Cloud.
 
 The Scalr [integration][15] sends Terraform run execution [event][16] details and metrics for in-depth analysis and reporting such as queue runs, queue state, the number of environments, and workspace count. These metrics are visualized in their out-of-the-box dashboard to help correlate deployments with other infrastructure changes and to track trends within your Terraform pipeline.
 
@@ -64,10 +64,10 @@ Need help? Contact [Datadog support][4] or [Scalr support][12].
 [8]: https://docs.datadoghq.com/agent/guide/agent-commands/#service-status
 [9]: https://github.com/DataDog/integrations-extras/blob/master/scalr/metadata.csv
 [10]: https://github.com/DataDog/integrations-extras/blob/master/scalr/assets/service_checks.json
-[11]: https://docs.scalr.com/en/latest/integrations.html#datadog
+[11]: https://docs.scalr.io/docs/datadog
 [12]: https://scalr-labs.atlassian.net/servicedesk/customer/portal/31
-[13]: https://docs.scalr.com
+[13]: https://docs.scalr.io
 [14]: https://docs.datadoghq.com/events/explorer/
-[15]: https://docs.scalr.com/en/latest/integrations.html
+[15]: https://docs.scalr.io/docs/integrations
 [16]: https://docs.datadoghq.com/events/
 
