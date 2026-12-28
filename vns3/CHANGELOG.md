@@ -1,5 +1,11 @@
 # CHANGELOG - VNS3
 
+## 1.0.3
+
+***Fixed***:
+
+* Example dashboard: replace the hardcoded demo host with a `host` template variable so data displays for any host, and remove the demo disk device filter.
+
 ## 1.0.2
 
 ***Added***:
