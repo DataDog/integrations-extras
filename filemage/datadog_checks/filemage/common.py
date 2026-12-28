@@ -27,6 +27,7 @@ FTP_TRACKED_CMDS = [
     'ipv4',
     'ipv6',
     'lcd',
+    'ls',
     'macdef',
     'mdelete',
     'mdir',

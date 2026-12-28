@@ -1,5 +1,6 @@
 import collections
 import datetime
+import logging
 import multiprocessing
 import os
 import time
@@ -304,6 +305,16 @@ def mockRequestsGetMetricsUp(*args, **kwargs):
     )
 
 
+def mockRequestsGetMetricsWithLs(*args, **kwargs):
+    return MockResponse(
+        json_data=[
+            {'timestamp': '2022-12-09T17:00:10Z', 'path': '/tmp', 'user': 'example', 'operation': 'ls'},
+            {'timestamp': '2022-12-09T17:00:11Z', 'path': '/tmp/foo', 'user': 'example', 'operation': 'ls'},
+        ],
+        status_code=200,
+    )
+
+
 @pytest.mark.unit
 def test_bad_instance(dd_run_check, aggregator, bad_instance):
     with pytest.raises(ConfigurationError):
@@ -315,6 +326,21 @@ def test_bad_instance(dd_run_check, aggregator, bad_instance):
 def test_good_instance(dd_run_check, aggregator, good_instance):
     c = FilemageCheck('filemage', {}, [good_instance])
     dd_run_check(c)
+
+
+@pytest.mark.unit
+@mock.patch('datadog_checks.filemage.check.requests.get', mockRequestsGetMetricsWithLs)
+@mock.patch('datadog_checks.filemage.check.psutil.process_iter', mockProcessIterServicesUp)
+def test_ftp_ls_tracked(dd_run_check, aggregator, good_instance, caplog):
+    with caplog.at_level(logging.WARNING):
+        c = FilemageCheck('filemage', {}, [good_instance])
+        dd_run_check(c)
+
+    aggregator.assert_metric('filemage.ftp.ls', 2)
+    assert not any(
+        'skipping untracked FTP entry' in record.message and 'operation' in record.message and 'ls' in record.message
+        for record in caplog.records
+    )
 
 
 @pytest.mark.integration
