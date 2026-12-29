@@ -1,0 +1,60 @@
+{
+  "manifest_version": "2.0.0",
+  "app_uuid": "93f91d58-e65d-44af-bce4-0ebc1976acb1",
+  "app_id": "keycloak-metrics",
+  "owner": "agent-integrations",
+  "display_on_public_website": true,
+  "tile": {
+    "overview": "README.md#Overview",
+    "configuration": "README.md#Setup",
+    "support": "README.md#Support",
+    "changelog": "CHANGELOG.md",
+    "description": "Monitor Keycloak server health, caches, database connection pools, and HTTP traffic via its metrics endpoint.",
+    "title": "Keycloak Metrics",
+    "media": [],
+    "classifier_tags": [
+      "Category::Metrics",
+      "Category::Alerting",
+      "Offering::Integration",
+      "Supported OS::Linux",
+      "Supported OS::Windows",
+      "Supported OS::macOS"
+    ],
+    "resources": [
+      {
+        "resource_type": "other",
+        "url": "https://www.keycloak.org/"
+      }
+    ]
+  },
+  "assets": {
+    "integration": {
+      "auto_install": true,
+      "source_type_id": 98494410,
+      "source_type_name": "Keycloak Metrics",
+      "configuration": {
+        "spec": "assets/configuration/spec.yaml"
+      },
+      "events": {
+        "creates_events": false
+      },
+      "metrics": {
+        "prefix": "keycloak_metrics.",
+        "check": "keycloak_metrics.cluster.size",
+        "metadata_path": "metadata.csv"
+      },
+      "service_checks":{
+        "metadata_path": "assets/service_checks.json"
+      }
+    },
+    "dashboards": {},
+    "monitors": {},
+    "saved_views": {}
+  },
+  "author": {
+    "support_email": "vini.wessner@gmail.com",
+    "name": "Vinicius Wessner",
+    "homepage": "https://github.com/DataDog/integrations-extras",
+    "sales_email": "vini.wessner@gmail.com"
+  }
+}
