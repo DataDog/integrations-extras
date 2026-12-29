@@ -16,6 +16,10 @@ Restore Datadog resources, such as monitors and dashboards, to a previous point 
 
 **Note**: API keys, application keys, and secret values are not restored.
 
+### Workflows
+
+Run Terraform and OpenTofu plans and applies for your infrastructure and recovery code with Firefly Workflows. Each run shows the planned changes, policy violations, cost estimate, and tag coverage, so you can review a recovery before you apply it.
+
 ### Full inventory
 
 Search all of your Datadog assets alongside your other cloud and SaaS assets, such as AWS, Azure, Google Cloud, Kubernetes, and Okta, and see which ones are managed as code.
