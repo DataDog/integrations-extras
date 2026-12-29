@@ -2,7 +2,7 @@
 
 ## Overview
 
-Firefly is a Cyber Resilience Platform that helps teams recover from cyberattacks, outages, and AI agent errors. Firefly discovers your cloud and SaaS footprint, including Datadog, backs up its configuration, and uses Infrastructure-as-Code (IaC) to bring it back.
+Firefly is a Cloud Resilience Platform that helps teams recover from cyberattacks, outages, and AI agent errors. Firefly discovers your cloud and SaaS footprint, including Datadog, backs up its configuration, and uses Infrastructure-as-Code (IaC) to bring it back.
 
 When monitors, dashboards, or other Datadog resources are deleted or changed by mistake, you lose visibility when you need it most. With this integration, Firefly protects your Datadog configuration alongside the rest of your cloud.
 
